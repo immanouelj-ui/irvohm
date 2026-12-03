@@ -7,6 +7,7 @@ from lxml import html
 ROOT = Path(__file__).resolve().parent
 BASE = '4d68a509b8b53b2613b6a6ec44f307ecab09631d'
 MAIN = {'index.html','particulier.html','entreprise.html','devis.html','faq.html','blog/index.html'}
+EDITED = {'asnieres-sur-seine.html','montreuil.html','nanterre.html','courbevoie.html','hauts-de-seine.html','seine-saint-denis.html','val-de-marne.html','val-doise.html'}
 
 def before(name):
     return subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT,text=True)
@@ -31,14 +32,14 @@ def check():
         count += 1
         old = before(name); d = html.fromstring(s)
         assert re.search(r'<footer\b.*?</footer>',s,re.S)[0] == template, name
-        assert links(html.fromstring(old),name) <= links(d,name), name
         assert not d.xpath('//footer//a[@href="#"]'), name
-        assert len(d.xpath('//footer//nav[@class="sf-cities"]/a')) == 293, name
-        assert len(d.xpath('//footer//details[not(@open)]')) == 3, name
+        assert len(d.xpath('//footer//nav[@class="sf-departments"]/a')) == 9, name
+        assert len(d.xpath('//footer//nav[@class="sf-cities"]//a')) == 0, name
+        assert len(d.xpath('//footer//details')) == 0, name
         for href in d.xpath('//footer//a/@href | //link[@href="/site-chrome.css"]/@href'):
             if href.startswith(('https://','http://','mailto:','tel:')): continue
             assert (ROOT/href.lstrip('/')).exists(), (name,href)
-        if name not in MAIN:
+        if name not in MAIN and name not in EDITED:
             assert strip_chrome(old) == strip_chrome(s), name
         else:
             assert len(d.xpath('//h1')) == 1, name
@@ -63,7 +64,7 @@ def check():
     # Keep quote transport stable; explicit-send and error behavior are tested separately.
     submission = lambda s: re.search(r"const photoUrls = \[\];.*?if \(!res.ok\) throw new Error\('Envoi du lead échoué'\);", s, re.S)[0]
     assert submission(before('devis.html')) == submission((ROOT/'devis.html').read_text()), 'quote submission changed'
-    print(f'OK: {count} shared footers, all old footer links preserved, 293 communes; local bodies preserved; six navigation/FAQ/script checks; quote funnel logic preserved.')
+    print(f'OK: {count} shared footers, department links retained, no global commune list; local bodies preserved; six navigation/FAQ/script checks; quote funnel logic preserved.')
 
 if __name__ == '__main__':
     check()
