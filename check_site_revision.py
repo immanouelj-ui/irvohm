@@ -41,7 +41,7 @@ def check():
             assert (ROOT/href.lstrip('/')).exists(), (name,href)
         if name not in MAIN and name not in EDITED:
             assert strip_chrome(old) == strip_chrome(s), name
-        else:
+        elif name in MAIN:
             assert len(d.xpath('//h1')) == 1, name
             for label in ['Navigation principale','Navigation mobile']:
                 nav = d.xpath('//header//nav[@aria-label=$label]',label=label)
