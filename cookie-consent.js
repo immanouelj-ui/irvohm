@@ -53,7 +53,13 @@
       'border-radius:50%;background:#fffdf9;border:1px solid rgba(187,203,187,0.5);' +
       'box-shadow:0 10px 26px rgba(7,34,26,0.14);cursor:pointer;font-size:20px;' +
       'display:none;align-items:center;justify-content:center;padding:0}' +
-      '@media (max-width:480px){#irvohm-consent{left:10px;right:10px;bottom:10px;padding:18px}}';
+      '@media (min-width:1000px){#irvohm-consent{left:auto;right:24px;bottom:24px;max-width:420px}}' +
+      '@media (max-width:768px){#irvohm-consent{left:10px;right:10px;bottom:10px;padding:14px 16px;border-radius:14px}' +
+      '#irvohm-consent p{font-size:13px;line-height:1.45;margin-bottom:10px}' +
+      '#irvohm-consent button{min-height:44px;padding:8px 16px}' +
+      /* Au-dessus du bouton devis fixe, quand la page en a un. */
+      'body.devis-bar-on #irvohm-consent{bottom:calc(80px + env(safe-area-inset-bottom))}' +
+      '.sf-bottom #irvohm-consent-reopen{position:static;box-shadow:none}}';
     document.head.appendChild(style);
   }
 
@@ -63,9 +69,8 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Consentement aux cookies');
     el.innerHTML =
-      '<p>Ce site utilise des cookies de mesure d\'audience (Google Analytics) pour comprendre comment il est utilisé. ' +
-      'Aucun cookie publicitaire. Vous pouvez accepter ou refuser librement — voir notre ' +
-      '<a href="/politique-confidentialite.html">politique de confidentialité</a>.</p>' +
+      '<p>Nous utilisons des cookies Google Analytics pour mesurer l\'audience du site. Aucun cookie publicitaire. ' +
+      '<a href="/politique-confidentialite.html">En savoir plus</a></p>' +
       '<div id="irvohm-consent-actions">' +
       '<button type="button" id="irvohm-refuse-cookies">Refuser</button>' +
       '<button type="button" id="irvohm-accept-cookies">Accepter</button>' +
@@ -90,7 +95,9 @@
     }
    injectStyles();
     var reopenBtn = buildReopenButton();
-    document.body.appendChild(reopenBtn);
+    // Sur téléphone, le bouton prend place en bas du pied de page pour ne rien recouvrir.
+    var footerEnd = window.matchMedia('(max-width:768px)').matches && document.querySelector('.site-footer .sf-bottom');
+    (footerEnd || document.body).appendChild(reopenBtn);
 
     var banner = null;
 

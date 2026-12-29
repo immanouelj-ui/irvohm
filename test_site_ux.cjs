@@ -10,7 +10,7 @@ const errorBox = { hidden: true, textContent: '', focus() { this.focused = true;
 const location = { href: '' };
 const context = vm.createContext({
   console: { error() {} }, setTimeout() { timers++; }, clearTimeout() {},
-  document: { getElementById(id) { assert.equal(id, 'submit-error'); return errorBox; } },
+  document: { addEventListener() {}, getElementById(id) { assert.equal(id, 'submit-error'); return errorBox; } },
   fetch: async () => { requests++; if (failure) throw Error('simulated network failure'); return { ok: true }; },
   window: { location }, sessionStorage: { setItem() {} },
 });

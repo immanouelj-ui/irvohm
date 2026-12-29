@@ -160,12 +160,6 @@
   .current.short { width:84px; }
   @keyframes spin { to{ transform:rotate(360deg);} }
 
-  .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
-  .reveal.in { opacity:1; transform:none; }
-  .stagger > * { opacity:0; transform:translateY(22px); transition:opacity .6s var(--ease), transform .6s var(--ease); }
-  .stagger.in > *:nth-child(1){transition-delay:.00s}.stagger.in > *:nth-child(2){transition-delay:.09s}
-  .stagger.in > *:nth-child(3){transition-delay:.18s}.stagger.in > *:nth-child(4){transition-delay:.27s}
-  .stagger.in > * { opacity:1; transform:none; }
   @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
   .load { opacity:0; animation:fadeUp .85s var(--ease) forwards; }
   .l1{animation-delay:.05s}.l2{animation-delay:.14s}.l3{animation-delay:.23s}.l4{animation-delay:.32s}
@@ -314,6 +308,14 @@
 </style>
 <link rel="stylesheet" href="/site-chrome.css"/>
 <script src="/site-ux.js" defer></script>
+<script>
+/* Animations : le contenu réapparaît seul si le script ne se charge pas. */
+(function(r){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('js-motion');setTimeout(function(){if(!window.__irvMotion)r.classList.remove('js-motion')},3000)})(document.documentElement);
+</script>
+<link rel="stylesheet" href="/site-design.css"/>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/site-motion.js" defer></script>
 </head>
 <body class="ui-main">
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -362,11 +364,12 @@
           <a href="devis.html" class="btn-solid">Demander mon devis gratuit <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a href="#processus" class="btn-ghost">Comment ça marche</a>
         </div>
+        <ul class="proof-inline load l4"><li><span><strong>+500</strong> installations réalisées</span></li><li>Qualifié IRVE</li><li>Devis gratuit sous 48 h</li></ul>
       </div>
       <div class="hero-media load l3" id="hero-media">
         <div class="glow" aria-hidden="true"></div>
         <div class="hero-card">
-          <img src="borne-murale-detail.webp" alt="Wallbox murale de recharge pour véhicule électrique à domicile" loading="eager"/>
+          <img src="borne-murale-detail.webp" alt="Wallbox murale de recharge pour véhicule électrique à domicile" loading="eager" data-parallax/>
         </div>
       </div>
     </div>
@@ -393,7 +396,7 @@
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Pilotage via application mobile</li>
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Compatible panneaux solaires</li>
             </ul>
-            <a href="devis.html" class="sol-more">Mon devis pour une maison <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/devis.html?projet=domicile" class="sol-more">Mon devis pour une maison <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
         <article class="sol-card b">
@@ -407,7 +410,7 @@
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Accompagnement syndic inclus</li>
               <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Bornes sécurisées par RFID</li>
             </ul>
-            <a href="devis.html" class="sol-more">Mon devis en copropriété <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/devis.html?projet=copropriete" class="sol-more">Mon devis en copropriété <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
       </div>
@@ -568,6 +571,18 @@
     </div>
   </section>
 
+<section class="section" aria-labelledby="choix-borne-maison-title">
+  <div class="wrap"><div class="prose-block">
+    <h2 id="choix-borne-maison-title">Quelle borne de recharge choisir pour votre maison ?</h2>
+    <p>Pour une borne de recharge à domicile, partez de l’énergie à récupérer pendant votre stationnement habituel. La puissance annoncée par la borne doit être comparée à celle acceptée par votre voiture et à celle disponible dans le logement.</p>
+    <h3>Borne 7,4 kW monophasée ou borne triphasée ?</h3>
+    <p>Une borne 7,4 kW s’étudie avec une alimentation monophasée adaptée. Les bornes 11 et 22 kW nécessitent une alimentation triphasée et un véhicule capable d’exploiter la puissance retenue. Consultez notre <a href="blog/borne-7kw-ou-22kw-quelle-puissance-choisir.html">comparatif des puissances 7,4, 11 et 22 kW</a> avant de choisir.</p>
+    <h3>Prise renforcée ou wallbox à domicile ?</h3>
+    <p>La décision dépend de vos besoins d’énergie et du temps pendant lequel la voiture reste branchée. Le <a href="blog/prise-renforcee-ou-wallbox.html">comparatif prise renforcée et wallbox</a> présente les critères à examiner pour votre installation.</p>
+    <h3>Préparer le prix de votre installation</h3>
+    <p>Précisez la distance entre le tableau et la place, le passage possible du câble et les équipements existants. Notre <a href="blog/prix-installation-borne-recharge.html">guide du prix d’installation d’une borne de recharge</a> aide à comparer le matériel et la pose. Les <a href="blog/aides-borne-recharge-advenir.html">aides à l’installation</a> sont à vérifier selon le logement et le projet.</p>
+  </div></div>
+</section>
   <!-- CTA -->
   <section class="section" style="padding-top:0">
     <div class="wrap">
@@ -582,18 +597,6 @@
       </div>
     </div>
   </section>
-<section class="section" aria-labelledby="choix-borne-maison-title">
-  <div class="wrap">
-    <h2 id="choix-borne-maison-title">Quelle borne de recharge choisir pour votre maison ?</h2>
-    <p>Pour une borne de recharge à domicile, partez de l’énergie à récupérer pendant votre stationnement habituel. La puissance annoncée par la borne doit être comparée à celle acceptée par votre voiture et à celle disponible dans le logement.</p>
-    <h3>Borne 7,4 kW monophasée ou borne triphasée ?</h3>
-    <p>Une borne 7,4 kW s’étudie avec une alimentation monophasée adaptée. Les bornes 11 et 22 kW nécessitent une alimentation triphasée et un véhicule capable d’exploiter la puissance retenue. Consultez notre <a href="blog/borne-7kw-ou-22kw-quelle-puissance-choisir.html">comparatif des puissances 7,4, 11 et 22 kW</a> avant de choisir.</p>
-    <h3>Prise renforcée ou wallbox à domicile ?</h3>
-    <p>La décision dépend de vos besoins d’énergie et du temps pendant lequel la voiture reste branchée. Le <a href="blog/prise-renforcee-ou-wallbox.html">comparatif prise renforcée et wallbox</a> présente les critères à examiner pour votre installation.</p>
-    <h3>Préparer le prix de votre installation</h3>
-    <p>Précisez la distance entre le tableau et la place, le passage possible du câble et les équipements existants. Notre <a href="blog/prix-installation-borne-recharge.html">guide du prix d’installation d’une borne de recharge</a> aide à comparer le matériel et la pose. Les <a href="blog/aides-borne-recharge-advenir.html">aides à l’installation</a> sont à vérifier selon le logement et le projet.</p>
-  </div>
-</section>
 </main>
 
 <footer class="site-footer">
@@ -916,9 +919,6 @@
 </section><div class="sf-bottom"><p>© 2026 IRV’OHM. Tous droits réservés.</p><a href="/sitemap.xml">Plan du site</a></div>
 </div></footer>
 
-<!-- ✅ GSAP + ScrollTrigger, avec repli natif (IntersectionObserver) si le CDN échoue -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script>
 (function(){ var h=document.getElementById('hdr'); var on=function(){ h.classList.toggle('scrolled', window.scrollY>8); }; window.addEventListener('scroll',on,{passive:true}); on(); })();
 
@@ -931,137 +931,6 @@
       a.style.maxHeight = open ? '0' : a.scrollHeight + 'px';
     });
   });
-})();
-
-(function () {
-  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls = document.querySelectorAll('.reveal');
-  var staggerEls = document.querySelectorAll('.stagger');
-  var stats = document.querySelectorAll('.stat-val[data-target]');
-
-  function statText(el) {
-    return el.getAttribute('data-target') + (el.getAttribute('data-suffix') || '');
-  }
-  function showEverythingNow() {
-    revealEls.forEach(function (e) { e.classList.add('in'); e.style.opacity = 1; e.style.transform = 'none'; });
-    staggerEls.forEach(function (e) { e.classList.add('in'); });
-    stats.forEach(function (e) {
-      if (!e.dataset.counted) { e.dataset.counted = '1'; e.textContent = statText(e); }
-    });
-  }
-
-  function initVanilla() {
-    var els = document.querySelectorAll('.reveal, .stagger');
-    if (els.length) {
-      if (!('IntersectionObserver' in window) || reduceMotion) {
-        els.forEach(function (e) { e.classList.add('in'); });
-      } else {
-        var io = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) { entry.target.classList.add('in'); obs.unobserve(entry.target); }
-          });
-        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-        els.forEach(function (e) { io.observe(e); });
-        setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); io.disconnect(); }, 2500);
-      }
-    }
-    if (stats.length) {
-      var runCount = function (el) {
-        if (el.dataset.counted) return;
-        el.dataset.counted = '1';
-        var target = parseFloat(el.getAttribute('data-target'));
-        var suffix = el.getAttribute('data-suffix') || '';
-        if (reduceMotion) { el.textContent = target + suffix; return; }
-        var duration = 1400, start = null;
-        function step(ts) {
-          if (start === null) start = ts;
-          var progress = Math.min((ts - start) / duration, 1);
-          var eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(target * eased) + suffix;
-          if (progress < 1) requestAnimationFrame(step); else el.textContent = target + suffix;
-        }
-        requestAnimationFrame(step);
-      };
-      if (!('IntersectionObserver' in window)) {
-        stats.forEach(runCount);
-      } else {
-        var io2 = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) { if (entry.isIntersecting) { runCount(entry.target); obs.unobserve(entry.target); } });
-        }, { threshold: 0.4 });
-        stats.forEach(function (e) { io2.observe(e); });
-        setTimeout(function () { stats.forEach(runCount); io2.disconnect(); }, 2500);
-      }
-    }
-  }
-
-  function initGSAP() {
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.utils.toArray('.reveal').forEach(function (el) {
-      gsap.fromTo(el, { opacity: 0, y: 26 }, {
-        opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%' }
-      });
-    });
-    gsap.utils.toArray('.stagger').forEach(function (group) {
-      gsap.fromTo(group.children, { opacity: 0, y: 22 }, {
-        opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.09,
-        scrollTrigger: { trigger: group, start: 'top 85%' }
-      });
-    });
-    gsap.utils.toArray('.stat-val[data-target]').forEach(function (el) {
-      var target = parseFloat(el.getAttribute('data-target'));
-      var suffix = el.getAttribute('data-suffix') || '';
-      var obj = { val: 0 };
-      gsap.to(obj, {
-        val: target, duration: 1.4, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', onEnter: function () { el.dataset.counted = '1'; } },
-        onUpdate: function () { el.textContent = Math.round(obj.val) + suffix; }
-      });
-    });
-
-    // Entrée cinématique de la photo du hero au chargement de la page.
-    var heroMedia = document.getElementById('hero-media');
-    if (heroMedia) {
-      gsap.fromTo(heroMedia, { opacity: 0, scale: 0.92, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.15 });
-    }
-    // Léger parallaxe de la photo du hero au scroll.
-    var heroCard = document.querySelector('.hero-card img');
-    if (heroCard) {
-      gsap.to(heroCard, {
-        y: 40, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
-      });
-    }
-
-    // Filet de sécurité : si ScrollTrigger ne se déclenche jamais (page jamais
-    // scrollée, mesure de viewport ratée...), on force l'affichage après un délai.
-    setTimeout(function () {
-      revealEls.forEach(function (e) { e.classList.add('in'); gsap.set(e, { opacity: 1, y: 0 }); });
-      staggerEls.forEach(function (e) { e.classList.add('in'); gsap.set(e.children, { opacity: 1, y: 0 }); });
-      stats.forEach(function (e) {
-        if (!e.dataset.counted) { e.dataset.counted = '1'; e.textContent = statText(e); }
-      });
-    }, 3500);
-  }
-
-  function safeInit() {
-    try {
-      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !reduceMotion) {
-        initGSAP();
-      } else {
-        initVanilla();
-      }
-    } catch (e) {
-      showEverythingNow();
-    }
-  }
-
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    safeInit();
-  } else {
-    window.addEventListener('load', safeInit);
-  }
 })();
 </script>
 </body>

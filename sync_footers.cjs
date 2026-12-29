@@ -6,6 +6,15 @@ const root = __dirname;
 const template = fs.readFileSync(path.join(root, 'components/footer.html'), 'utf8').trim();
 const stylesheet = '<link rel="stylesheet" href="/site-chrome.css"/>\n';
 
+// Les menus des pages locales n'avaient pas la FAQ, présente dans celui des pages principales.
+function addFaqLink(html) {
+  return html.replace(/<nav class="(?:nav|mob-links)"[\s\S]*?<\/nav>/g, nav => {
+    if (nav.includes('faq.html')) return nav;
+    return nav.replace(/([ \t]*)<a [^>]*>Blog\b[\s\S]*?<\/a>/, (link, indent) =>
+      link + '\n' + indent + link.trim().replace(/^<a [^>]*>Blog/, '<a href="/faq.html">FAQ'));
+  });
+}
+
 function syncDirectory(directory) {
   let count = 0;
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -25,6 +34,7 @@ function syncDirectory(directory) {
     if (!output.includes('href="/site-chrome.css"')) {
       output = output.replace('</head>', stylesheet + '</head>');
     }
+    output = addFaqLink(output);
     if (output !== source) fs.writeFileSync(filename, output);
     count += 1;
   }
