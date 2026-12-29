@@ -164,3 +164,21 @@ main .hero.hero-form:not(:has(.hero-credit)) { padding-bottom:120px; }
 .ui-main .head + .prose-block .btn-solid { margin-top:16px; }
 @media (max-width:767px) { .ui-main .bento-grid { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:380px) { .ui-main .bento-stats { grid-template-columns:1fr; } }
+
+/* Accueil : nos réalisations */
+.places-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.place { position:relative; margin:0; overflow:hidden; border-radius:22px; aspect-ratio:4/3; background:#06324c; box-shadow:0 14px 36px rgba(6,50,76,.14); }
+.place img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.16,1,.3,1); }
+.place::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(4,30,47,.9) 0%,rgba(4,30,47,.62) 26%,transparent 56%); }
+.place figcaption { position:absolute; z-index:1; left:22px; right:22px; bottom:18px; color:#fff; }
+.place strong { display:block; font:600 20px/1.3 Montserrat,Arial,sans-serif; }
+.place span { display:block; margin-top:2px; font-size:15px; line-height:1.45; color:rgba(255,255,255,.92); }
+.places-note { margin-top:16px; font-size:14px; color:#35505c; }
+@media (hover:hover) { .place:hover img { transform:scale(1.05); } }
+@media (max-width:900px) { .places-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) {
+  /* Sur téléphone : on fait défiler les images de côté, la page reste courte. */
+  .places-grid { display:flex; gap:12px; margin-inline:-16px; padding:0 16px 14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:16px; }
+  .place { flex:0 0 78%; scroll-snap-align:start; }
+}
+@media (prefers-reduced-motion:reduce) { .place img { transition:none; } }

@@ -209,3 +209,5 @@ Date d'expiration : n'importe quelle date future | CVC : n'importe quels 3 chiff
 4. Klarna gère l'identification et l'accord de paiement
 5. Client revient sur `confirmation.html` après validation
 6. Webhook `checkout.session.completed` → confirmation côté serveur
+
+Images : `images-bornes/` contient des photos de chantiers fournies par le client (1344 et 720 px), dont il a amélioré la résolution avec Gemini. Les textes déformés par cet outil ont été effacés sur trois photos : panneaux du parking, étiquette du tableau, autocollant sous la borne au câble enroulé. Ne pas les rattacher à une commune précise : le lieu n’est pas connu. Les pages locales les reçoivent au déploiement, avec un choix qui varie selon la commune (`visuals` dans `sync_footers.cjs`).
