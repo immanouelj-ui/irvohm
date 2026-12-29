@@ -80,6 +80,65 @@ const localAssets = '<link rel="stylesheet" href="/devis-funnel.css"/>\n<link re
 const heroActions = /<div class="hero-cta load l4">\s*<a href="devis\.html" class="btn-solid">[\s\S]*?<\/a>\s*<a href="tel:[^>]*>[\s\S]*?<\/a>\s*<\/div>\s*<div class="proof load l5">([\s\S]*?)<\/p>\s*<\/div>\s*<\/div>/;
 const stepList = /<div style="max-width:700px;[^"]*" class="stagger">\s*((?:<div style="display:flex;gap:20px[\s\S]*?<\/p>\s*<\/div>\s*<\/div>\s*){4})<\/div>/;
 
+// Images des pages locales : elles varient d’une commune à l’autre (images-bornes/, chantiers d’IRV’OHM).
+const visuals = {
+  "borne-sur-pied-maison": [
+    "Borne de recharge sur pied devant une maison",
+    "40% 50%"
+  ],
+  "parking-copropriete": [
+    "Borne de recharge sur un pilier dans un parking souterrain de copropriété",
+    "48% 50%"
+  ],
+  "borne-facade-maison": [
+    "Borne de recharge murale sur la façade d’une maison",
+    "60% 55%"
+  ],
+  "wallbox-cable-enroule": [
+    "Borne de recharge murale avec son câble enroulé",
+    "35% 60%"
+  ],
+  "wallbox-garage-maison": [
+    "Voiture électrique branchée à une borne dans le garage d’une maison",
+    "62% 40%"
+  ],
+  "tableau-protection-borne": [
+    "Tableau électrique avec les protections d’une borne de recharge",
+    "35% 55%"
+  ],
+  "borne-carport-application": [
+    "Suivi de la recharge sur téléphone, à côté d’une borne sous un carport",
+    "35% 40%"
+  ],
+  "parking-entreprise-bornes": [
+    "Bornes de recharge sur le parking d’une entreprise",
+    "52% 60%"
+  ],
+  "wallbox-garage-atelier": [
+    "Borne de recharge installée sur le mur d’un garage",
+    "34% 65%"
+  ],
+  "wallbox-maison-moderne": [
+    "Voiture électrique branchée à une borne murale devant une maison",
+    "60% 50%"
+  ]
+};
+const homeVisuals = ['wallbox-garage-maison', 'wallbox-garage-atelier', 'borne-carport-application', 'wallbox-maison-moderne', 'borne-facade-maison'];
+const bannerVisuals = ['wallbox-cable-enroule', 'borne-sur-pied-maison', 'parking-copropriete', 'tableau-protection-borne'];
+function swapImages(html, name) {
+  const seed = [...name].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) >>> 0, 7);
+  let banner = 0;
+  return html.replace(/<img (class="svc-bg" )?src="(particuliers|entreprises|connecteur-recharge-detail|borne-sur-pied)\.webp"[^>]*>/g, (tag, card, old) => {
+    const key = old === 'entreprises' ? 'parking-entreprise-bornes'
+      : card ? homeVisuals[seed % homeVisuals.length]
+      : bannerVisuals[(seed + banner++) % bannerVisuals.length];
+    const [alt, position] = visuals[key];
+    const attributes = card ? 'class="svc-bg" style="object-position:' + position + '" sizes="860px"'
+      : 'style="width:100%;height:auto;max-height:460px;object-fit:cover;object-position:' + position + ';border-radius:24px;margin-bottom:34px" sizes="(min-width:1240px) 1144px, 100vw"';
+    return `<img src="/images-bornes/${key}.webp" srcset="/images-bornes/${key}-720.webp 720w, /images-bornes/${key}.webp 1344w" ${attributes} alt="${alt}" width="1344" height="756" loading="lazy"/>`;
+  });
+}
+
 let localPages = 0;
 function upgradeLocalPage(html, name) {
   if (!html.includes('<section class="hero has-photo"') || !html.includes('class="mob-cta"') || html.includes('data-devis-funnel')) return html;
@@ -104,6 +163,7 @@ function upgradeLocalPage(html, name) {
   });
   // Les boutons ramènent au formulaire de la page. Les liens dans les textes ne changent pas.
   html = html.replace(/<a href="devis\.html" class="(cta-pill|btn-emerald)"/g, '<a href="#mon-projet" class="$1"');
+  html = swapImages(html, name);
   localPages += 1;
   return html.replace('</head>', () => localAssets + '</head>');
 }
