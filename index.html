@@ -49,8 +49,6 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"/></noscript>
 
-<!-- ✅ PERF : preconnect GSAP CDN -->
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
 
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,25 +77,11 @@ a { text-decoration: none; color: inherit; }
 .city-feat-card{display:block;padding:26px 28px;background:var(--surface);border:1px solid rgba(230,221,206,0.4);border-radius:20px;text-decoration:none;transition:transform .25s ease,border-color .25s ease}
 .city-feat-card:hover{transform:translateY(-4px);border-color:rgba(0,109,55,0.3)}
 
-/* ============ ANIMATIONS (IntersectionObserver natif, sans dépendance externe) ============ */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal, .reveal-stagger > * { opacity: 0; transform:translateY(28px); transition:opacity .7s cubic-bezier(0.16,1,0.3,1), transform .7s cubic-bezier(0.16,1,0.3,1); will-change: opacity, transform; }
-  .reveal.in, .reveal-stagger.in > * { opacity: 1; transform:none; }
-  .reveal-stagger.in > *:nth-child(1){ transition-delay:0s }
-  .reveal-stagger.in > *:nth-child(2){ transition-delay:.1s }
-  .reveal-stagger.in > *:nth-child(3){ transition-delay:.2s }
-  .reveal-stagger.in > *:nth-child(4){ transition-delay:.3s }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-stagger > * { opacity: 1; transform: none; }
-}
 @keyframes floatSlow {
 0%, 100% { transform: translate(0, 0) rotate(0deg); }
 50% { transform: translate(-12px, -16px) rotate(2deg); }
 }
 @keyframes spinSlow { to { transform:rotate(360deg); } }
-.hero-omega { position:absolute; top:-100px; right:-140px; width:560px; height:560px; opacity:.05; color:#fff; pointer-events:none; z-index:0; }
-@media (prefers-reduced-motion: no-preference) { .hero-omega { animation: spinSlow 70s linear infinite; } }
 @keyframes fadeUp { from{ opacity:0; transform:translateY(20px); } to{ opacity:1; transform:none; } }
 @media (prefers-reduced-motion: no-preference) {
   .load { opacity: 0; animation: fadeUp .8s cubic-bezier(0.16,1,0.3,1) forwards; }
@@ -141,20 +125,10 @@ body.menu-open { overflow:hidden; }
 .mobile-menu-tel { color:var(--primary); }
 
 /* Hero */
-.hero { position:relative; overflow:hidden; min-height:680px; display:flex; align-items:center; padding-block:120px 80px;
-background-image: url('hero-video-poster.webp'); background-size:cover; background-position:center; }
-.hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0; transition:opacity 1s ease; }
+.hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1s ease; }
 .hero-video.is-visible { opacity:1; }
-.hero-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,25,18,0.55) 0%, rgba(7,25,18,0.86) 100%); z-index:0; }
-.hero-content { position:relative; z-index:1; max-width:640px; }
 .hero-eyebrow { display:inline-flex; align-items:center; gap:9px; font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--emerald); }
-.hero-eyebrow .dot { width:7px; height:7px; border-radius:50%; background:var(--emerald); box-shadow:0 0 0 4px rgba(46,204,113,0.25); animation:pulse 2.4s infinite; }
-@media (prefers-reduced-motion:reduce){ .hero-eyebrow .dot{ animation:none; } }
-.hero h1 { font-family:var(--display); font-size:32px; font-weight:700; line-height:1.2; color:#fff; margin-top:24px; }
-@media (min-width:768px){ .hero h1{ font-size:48px; letter-spacing:-0.02em; line-height:1.1; } }
-.hero-desc { font-size:18px; line-height:1.6; color:rgba(255,255,255,0.85); max-width:32rem; margin-top:24px; }
-.hero-actions { display:flex; flex-direction:column; gap:24px; margin-top:32px; }
-@media (min-width:640px){ .hero-actions{ flex-direction:row; } }
+.hero-eyebrow .dot { width:7px; height:7px; border-radius:50%; background:var(--emerald); box-shadow:0 0 0 4px rgba(46,204,113,0.25); }
 .btn-hero { display:inline-flex; align-items:center; gap:8px; padding:12px 40px; border-radius:12px; font-family:var(--display); font-size:24px; font-weight:600; transition: transform .2s ease, box-shadow .2s ease; }
 .btn-hero-primary { color:#fff; box-shadow:0 8px 24px rgba(0,109,55,0.25); }
 .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,109,55,0.35); }
@@ -162,24 +136,6 @@ background-image: url('hero-video-poster.webp'); background-size:cover; backgrou
 .btn-hero-primary:hover .ic { transform: translateX(4px); }
 .btn-outline-secondary { display:inline-flex; align-items:center; justify-content:center; padding:12px 40px; border-radius:12px; border:2px solid #5cb8fd; color:#5cb8fd; font-family:var(--display); font-size:24px; font-weight:600; transition:background .2s, transform .2s; }
 .btn-outline-secondary:hover { background:rgba(92,184,253,0.15); transform: translateY(-3px); }
-.hero-bottom-row { display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-top:40px; }
-.hero-social-proof { display:flex; align-items:center; gap:16px; }
-.avatar-stack { display:flex; }
-.avatar-stack span { width:40px; height:40px; border-radius:9999px; border:2px solid #fff; margin-left:-12px; transition: transform .2s ease; background:linear-gradient(135deg,#2ecc71,#5cb8fd); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:600; font-size:14px; color:#00320f; }
-.avatar-stack span:first-child { margin-left:0; }
-.avatar-stack:hover span { transform: translateY(-4px); }
-.avatar-stack:hover span:nth-child(2) { transition-delay: .04s; }
-.avatar-stack:hover span:nth-child(3) { transition-delay: .08s; }
-.proof-label { font-size:12px; font-weight:600; color:rgba(255,255,255,0.75); line-height:1.2; }
-.proof-label strong { color:#7cffb2; }
-.hero-badge { padding:12px 16px; border-radius:12px; display:flex; align-items:center; gap:16px; }
-.badge-label { font-size:12px; color:var(--on-surface-variant); margin-bottom:2px; }
-.badge-status { display:flex; align-items:center; gap:4px; }
-.pulse-dot { width:8px; height:8px; border-radius:50%; background:var(--primary); animation:pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.2)} }
-@media (prefers-reduced-motion:reduce){ .pulse-dot{ animation:none; } }
-.badge-text { font-size:14px; font-weight:500; color:var(--primary); }
-
 /* Avantages */
 .advantages { background:#fff; }
 .advantages-eyebrow { color:var(--primary); font-size:14px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; display:block; text-align:center; margin-bottom:8px; }
@@ -235,17 +191,6 @@ background-image: url('hero-video-poster.webp'); background-size:cover; backgrou
 .service-link:hover .ic { transform: translateX(3px); }
 .service-link-1 { color:#2ecc71; } .service-link-1:hover { color:#fff; }
 .service-link-2 { color:#92ccff; } .service-link-2:hover { color:#fff; }
-
-/* Stats */
-.stats-card { background:#fff; border-radius:40px; padding:32px 20px; border:1px solid rgba(230,221,206,0.3); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 16px; text-align:center; box-shadow:0 2px 12px rgba(0,0,0,0.05); }
-.stats-card > div { min-width:0; }
-.stats-card .stat-label { overflow-wrap:anywhere; }
-@media (max-width:359px){ .stats-card{ grid-template-columns:minmax(0,1fr); } }
-@media (min-width:768px){ .stats-card{ grid-template-columns:repeat(4,minmax(0,1fr)); padding:48px 32px; gap:32px; } }
-@media (min-width:1200px){ .stats-card{ padding:80px; gap:48px; } }
-.stat-val { font-family:var(--display); font-size:48px; font-weight:700; line-height:1.1; letter-spacing:-0.02em; margin-bottom:4px; font-variant-numeric: tabular-nums; }
-.stat-val-1 { color:var(--primary); } .stat-val-2 { color:var(--secondary); }
-.stat-label { font-size:14px; font-weight:500; color:var(--on-surface-variant); letter-spacing:0.1em; text-transform:uppercase; }
 
 /* CTA */
 .cta-section { padding-block:80px; padding-inline:16px; }
@@ -383,6 +328,14 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 </script>
 <link rel="stylesheet" href="/site-chrome.css"/>
 <script src="/site-ux.js" defer></script>
+<script>
+/* Animations : le contenu réapparaît seul si le script ne se charge pas. */
+(function(r){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('js-motion');setTimeout(function(){if(!window.__irvMotion)r.classList.remove('js-motion')},3000)})(document.documentElement);
+</script>
+<link rel="stylesheet" href="/site-design.css"/>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/site-motion.js" defer></script>
 </head>
 <body class="ui-main">
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -402,6 +355,8 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2 2 0 0 1 2.8 2.8L12 14.5 8 15.5l1-4z"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-apt" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-2.5h4V21"/></symbol>
 <symbol id="i-omega" viewBox="0 0 100 100"><path d="M50 8C29 8 12 25 12 46c0 12 6 22 15 28v9H16v9h26V73c-11-4-19-15-19-27 0-15 12-27 27-27s27 12 27 27c0 12-8 23-19 27v9h26v-9H73v-9c9-6 15-16 15-28C88 25 71 8 50 8z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
@@ -419,39 +374,88 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 
 
 <main id="main-content" tabindex="-1">
-<section class="hero py-xl">
-<video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="hero-video-poster.webp" aria-hidden="true" data-mp4="hero-charging.mp4" data-webm="hero-charging.webm"></video>
-<div class="hero-overlay" aria-hidden="true"></div>
-<svg class="hero-omega" aria-hidden="true"><use href="#i-omega"/></svg>
-<div class="max-w px-page hero-content">
+<section class="home-hero">
+<video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="hero-video-poster.webp" aria-hidden="true" tabindex="-1" data-mp4="hero-charging.mp4" data-webm="hero-charging.webm"></video>
+<svg class="home-cable" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true"><path class="cable-base" d="M-20 610 C 260 690 430 520 700 585 S 1080 690 1160 520 S 1330 330 1470 400"/><path class="cable-live" d="M-20 610 C 260 690 430 520 700 585 S 1080 690 1160 520 S 1330 330 1470 400"/></svg>
+<div class="max-w px-page home-hero-grid">
+<div>
 <span class="hero-eyebrow load l1"><span class="dot"></span> Installateur de bornes de recharge</span>
-<h1 class="load l2">Installateur de borne de recharge électrique<br/><span class="text-gradient-brand">pour véhicules électriques</span></h1>
+<h1 class="load l2">Installateur de borne de recharge électrique <span class="text-gradient-brand">pour véhicules électriques</span></h1>
 <p class="hero-desc load l3">Rechargez l'avenir, simplement chez vous. IRV'OHM, installateur de bornes de recharge pour véhicules électriques, accompagne les particuliers et les entreprises, de l'étude à la mise en service.</p>
 <div class="hero-actions load l4">
-<a href="/devis.html" class="btn-hero btn-hero-primary gradient-brand">Demander un devis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-<a href="/particulier.html" class="btn-outline-secondary">Nos solutions</a>
+<a href="/devis.html" class="btn-hero btn-hero-primary gradient-brand">Demander mon devis gratuit <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a href="#etapes" class="text-cta">Comment ça se passe</a>
 </div>
-<div class="hero-bottom-row load l5">
-<div class="hero-social-proof">
-
-<p class="proof-label"><strong>Un projet adapté à vos usages</strong><br/>de l’étude à la mise en service</p>
 </div>
-<div class="hero-badge glass-card">
-<div>
-<p class="badge-label">Votre projet</p>
-<div class="badge-status"><span class="pulse-dot"></span><span class="badge-text">Étude sur demande</span></div>
+<div class="quote-card">
+<p class="quote-card-title">Où souhaitez-vous installer votre borne ?</p>
+<p class="quote-card-sub">Choisissez pour commencer votre devis.</p>
+<div class="quote-options">
+<a class="quote-option" href="/devis.html?projet=domicile"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span><strong>Maison</strong><small>Garage, façade ou allée</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="quote-option" href="/devis.html?projet=copropriete"><svg class="ic" aria-hidden="true"><use href="#i-apt"/></svg><span><strong>Copropriété</strong><small>Place de parking en immeuble</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="quote-option" href="/devis.html?projet=entreprise"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><span><strong>Entreprise</strong><small>Parking, salariés ou flotte</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
-<svg class="ic" style="font-size:24px;color:var(--secondary)" aria-hidden="true"><use href="#i-bolt"/></svg>
-</div>
+<p class="quote-card-note">Gratuit et sans engagement</p>
 </div>
 </div>
 </section>
 
-
-<section class="advantages py-xl" aria-labelledby="avantages-title">
+<section class="proof-band" aria-label="IRV'OHM en bref">
 <div class="max-w px-page">
-<span class="advantages-eyebrow reveal">Pourquoi nous ?</span>
-<h2 id="avantages-title" class="reveal">L'excellence au service de votre mobilité</h2>
+<ul class="proof-list">
+<li><span class="proof-figure">+<span data-count="500">500</span></span><span class="proof-text">installations réalisées</span></li>
+<li><span class="proof-figure"><span data-count="48">48</span> h</span><span class="proof-text">pour recevoir votre devis gratuit</span></li>
+<li><span class="proof-figure"><span data-count="15">15</span> jours</span><span class="proof-text">pour la pose, après validation du devis</span></li>
+<li><a href="https://www.qualit-enr.org/entreprises/irvohm/" target="_blank" rel="noopener noreferrer" aria-label="Qualification Recharge Élec+ : voir la fiche Qualit’EnR (nouvel onglet)"><img src="/logo-recharge-elec-plus.webp" alt="Recharge Élec+" width="300" height="73"/><span class="proof-text">Installateur qualifié IRVE</span></a></li>
+</ul>
+</div>
+</section>
+
+<section class="home-section" aria-labelledby="services-title">
+<div class="max-w px-page">
+<div class="home-head reveal"><h2 id="services-title">Nos solutions</h2><p>À la maison, en immeuble ou sur le parking de votre entreprise.</p></div>
+<div class="services-grid reveal-stagger">
+<div class="service-card">
+<img src="particuliers.webp" data-parallax alt="Installation d'une borne de recharge dans un garage de particulier" loading="lazy" width="900" height="600"/>
+<div class="service-overlay-1" aria-hidden="true"></div>
+<div class="service-content">
+<span class="service-tag">Recharge à domicile</span>
+<h3>Maison et copropriété</h3>
+<p>Maison individuelle ou place de parking en copropriété : choisissez une borne adaptée à votre véhicule. Étude, matériel, pose et mise en service sont précisés dans votre devis.</p>
+<div class="service-actions"><a href="/devis.html?projet=domicile" class="service-quote">Demander un devis</a><a href="/particulier.html" class="service-link service-link-x">Installer une borne à domicile <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+</div>
+</div>
+<div class="service-card">
+<img src="entreprises.webp" data-parallax alt="Bornes de recharge installées sur un parking d'entreprise" loading="lazy" width="700" height="600"/>
+<div class="service-overlay-2" aria-hidden="true"></div>
+<div class="service-content">
+<span class="service-tag">Tertiaire &amp; Flottes</span>
+<h3>Pour les Entreprises</h3>
+<p>Valorisez vos parkings, proposez un service à vos clients et électrifiez votre flotte de véhicules.</p>
+<div class="service-actions"><a href="/devis.html?projet=entreprise" class="service-quote">Demander un devis</a><a href="/entreprise.html" class="service-link service-link-x">Équiper mon parking professionnel <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+</div>
+</div>
+</div>
+<p class="guide-line"><a href="/blog/borne-de-recharge-electrique.html">Borne de recharge électrique : comparer les types, le budget et le temps de charge</a></p>
+</div>
+</section>
+
+<section class="home-section tint" id="etapes" aria-labelledby="etapes-title">
+<div class="max-w px-page">
+<div class="home-head reveal"><h2 id="etapes-title">De votre demande à la première recharge</h2><p>Vous savez à chaque étape ce qui est fait et ce qui vient ensuite.</p></div>
+<ol class="charge-steps">
+<li class="charge-step is-on"><span class="charge-dot"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h3>Votre demande</h3><p>Vous décrivez votre projet en ligne&nbsp;: lieu, véhicule et distance au tableau électrique.</p></li>
+<li class="charge-step is-on"><span class="charge-dot"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></span><h3>Étude et devis</h3><p>Nous étudions votre configuration et vos besoins, puis détaillons chaque prestation dans votre devis.</p></li>
+<li class="charge-step is-on"><span class="charge-dot"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Pose qualifiée</h3><p>Un professionnel qualifié IRVE installe la borne et ses protections électriques.</p></li>
+<li class="charge-step is-on"><span class="charge-dot"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>Mise en service</h3><p>La borne est testée, et vous recevez les conseils pour bien l’utiliser.</p></li>
+</ol>
+<p class="steps-cta"><a href="/devis.html" class="btn-hero btn-hero-primary gradient-brand">Commencer ma demande <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+</div>
+</section>
+
+<section class="home-section white" aria-labelledby="avantages-title">
+<div class="max-w px-page">
+<div class="home-head reveal"><h2 id="avantages-title">L'excellence au service de votre mobilité</h2></div>
 <div class="cards-grid reveal-stagger">
 <div class="adv-card">
 <div class="adv-icon adv-icon-1"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></div>
@@ -469,90 +473,41 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <p>Adaptez la recharge à vos usages et à votre puissance disponible. Les aides éventuelles sont vérifiées selon votre projet.</p>
 </div>
 </div>
-</div>
 </section>
 
-<section class="services py-xl" aria-labelledby="services-title">
+<section class="home-section" aria-labelledby="villes-cles-title">
 <div class="max-w px-page">
-<p style="margin-bottom:24px"><a href="/blog/borne-de-recharge-electrique.html">Borne de recharge électrique : comparer les types, le budget et le temps de charge</a></p>
-<h2 id="services-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Nos solutions</h2>
-<div class="services-grid reveal-stagger">
-<div class="service-card">
-<img src="particuliers.webp" alt="Installation d'une borne de recharge dans un garage de particulier" loading="lazy" width="900" height="600"/>
-<div class="service-overlay-1" aria-hidden="true"></div>
-<div class="service-content">
-<span class="service-tag">Recharge à domicile</span>
-<h3>Maison et copropriété</h3>
-<p>Maison individuelle ou place de parking en copropriété : choisissez une borne adaptée à votre véhicule. Étude, matériel, pose et mise en service sont précisés dans votre devis.</p>
-<a href="/particulier.html" class="service-link service-link-1">Installer une borne à domicile <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a>
-</div>
-</div>
-<div class="service-card">
-<img src="entreprises.webp" alt="Bornes de recharge installées sur un parking d'entreprise" loading="lazy" width="700" height="600"/>
-<div class="service-overlay-2" aria-hidden="true"></div>
-<div class="service-content">
-<span class="service-tag">Tertiaire &amp; Flottes</span>
-<h3>Pour les Entreprises</h3>
-<p>Valorisez vos parkings, proposez un service à vos clients et électrifiez votre flotte de véhicules.</p>
-<a href="/entreprise.html" class="service-link service-link-2">Équiper mon parking professionnel <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="stats py-xl" aria-label="Votre accompagnement"><div class="max-w px-page"><div class="stats-card"><div><div class="stat-val stat-val-1" style="font-size:28px">Étude</div><div class="stat-label">Configuration et besoins</div></div><div><div class="stat-val stat-val-1" style="font-size:28px">Devis</div><div class="stat-label">Détail des prestations</div></div><div><div class="stat-val stat-val-1" style="font-size:28px">IRVE</div><div class="stat-label">Installation qualifiée</div></div><div><div class="stat-val stat-val-1" style="font-size:28px">Suivi</div><div class="stat-label">Mise en service et conseils</div></div></div></div></section>
-
-<section class="py-xl" aria-labelledby="villes-cles-title">
-<div class="max-w px-page">
-<span class="advantages-eyebrow reveal">Nos zones d'intervention</span>
-<h2 id="villes-cles-title" class="reveal">Installateur borne de recharge près de chez vous</h2>
-<p class="reveal" style="max-width:680px;margin:14px auto 0;text-align:center;color:var(--on-surface-variant);font-size:16px;line-height:1.7">IRV'OHM installe des bornes de recharge dans toute l'Île-de-France, avec une présence particulièrement forte dans ces secteurs :</p>
-<div class="reveal-stagger" style="display:grid;grid-template-columns:1fr;gap:18px;margin-top:36px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+<div class="home-head reveal"><h2 id="villes-cles-title">Installateur borne de recharge près de chez vous</h2><p>IRV'OHM installe des bornes de recharge dans toute l'Île-de-France, avec une présence particulièrement forte dans ces secteurs :</p></div>
+<div class="city-grid reveal-stagger">
 <a href="colombes.html" class="city-feat-card">
-<h3 style="font-family:var(--display);font-weight:600;font-size:18px;color:var(--on-surface);margin-bottom:8px">Installateur borne de recharge à Colombes</h3>
-<p style="font-size:14px;color:var(--on-surface-variant);line-height:1.55">Pose de wallbox et bornes de recharge à Colombes (92700), en maison comme en copropriété.</p>
+<h3>Installateur borne de recharge à Colombes</h3>
+<p>Pose de wallbox et bornes de recharge à Colombes (92700), en maison comme en copropriété.</p>
 </a>
 <a href="meaux.html" class="city-feat-card">
-<h3 style="font-family:var(--display);font-weight:600;font-size:18px;color:var(--on-surface);margin-bottom:8px">Installateur borne de recharge à Meaux</h3>
-<p style="font-size:14px;color:var(--on-surface-variant);line-height:1.55">Installation et raccordement de bornes de recharge à Meaux (77100) par un professionnel disposant des qualifications requises pour le type d’installation.</p>
+<h3>Installateur borne de recharge à Meaux</h3>
+<p>Installation et raccordement de bornes de recharge à Meaux (77100) par un professionnel disposant des qualifications requises pour le type d’installation.</p>
 </a>
 <a href="nanterre.html" class="city-feat-card">
-<h3 style="font-family:var(--display);font-weight:600;font-size:18px;color:var(--on-surface);margin-bottom:8px">Installateur borne de recharge à Nanterre</h3>
-<p style="font-size:14px;color:var(--on-surface-variant);line-height:1.55">Bornes de recharge pour particuliers et entreprises à Nanterre (92000), devis gratuit sur mesure.</p>
+<h3>Installateur borne de recharge à Nanterre</h3>
+<p>Bornes de recharge pour particuliers et entreprises à Nanterre (92000), devis gratuit sur mesure.</p>
 </a>
 <a href="creteil.html" class="city-feat-card">
-<h3 style="font-family:var(--display);font-weight:600;font-size:18px;color:var(--on-surface);margin-bottom:8px">Installateur borne de recharge à Créteil</h3>
-<p style="font-size:14px;color:var(--on-surface-variant);line-height:1.55">Installation de wallbox et bornes de recharge à Créteil (94000), en habitat individuel ou collectif.</p>
+<h3>Installateur borne de recharge à Créteil</h3>
+<p>Installation de wallbox et bornes de recharge à Créteil (94000), en habitat individuel ou collectif.</p>
 </a>
 <a href="courbevoie.html" class="city-feat-card">
-<h3 style="font-family:var(--display);font-weight:600;font-size:18px;color:var(--on-surface);margin-bottom:8px">Installateur borne de recharge à Courbevoie</h3>
-<p style="font-size:14px;color:var(--on-surface-variant);line-height:1.55">Pose de bornes de recharge à Courbevoie (92400), au pied de La Défense.</p>
+<h3>Installateur borne de recharge à Courbevoie</h3>
+<p>Pose de bornes de recharge à Courbevoie (92400), au pied de La Défense.</p>
 </a>
 <a href="argenteuil.html" class="city-feat-card">
-<h3 style="font-family:var(--display);font-weight:600;font-size:18px;color:var(--on-surface);margin-bottom:8px">Installateur borne de recharge à Argenteuil</h3>
-<p style="font-size:14px;color:var(--on-surface-variant);line-height:1.55">Bornes de recharge pour véhicules électriques à Argenteuil (95100), devis gratuit et sans engagement.</p>
+<h3>Installateur borne de recharge à Argenteuil</h3>
+<p>Bornes de recharge pour véhicules électriques à Argenteuil (95100), devis gratuit et sans engagement.</p>
 </a>
 </div>
-<p style="text-align:center;margin-top:8px"><a href="val-doise.html" style="color:var(--primary);font-weight:600;font-size:15px">Voir toutes nos zones d'intervention en Île-de-France →</a></p>
-</div>
+<p class="guide-line"><a href="val-doise.html">Voir toutes nos zones d'intervention en Île-de-France →</a></p>
 </div>
 </section>
 
-<section class="cta-section" aria-labelledby="cta-title">
-<div class="max-w">
-<div class="cta-box reveal">
-<svg class="cta-bg-icon" width="180" height="180" aria-hidden="true"><use href="#i-bolt"/></svg>
-<h2 id="cta-title">Prêt à passer à l'électrique ?</h2>
-<p>Nos techniciens experts vous accompagnent de l'étude de faisabilité jusqu'à la mise en service de votre borne de recharge.</p>
-<div class="cta-actions">
-<a href="/devis.html" class="btn-cta-main">Mon devis personnalisé <svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a>
-<a href="tel:+33651078828" class="btn-cta-tel"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 06 51 07 88 28</a>
-</div>
-</div>
-</div>
-</section>
 <section class="home-guides py-xl" aria-labelledby="guides-recharge-title">
   <div class="max-w px-page">
     <h2 id="guides-recharge-title">Préparer votre installation de borne de recharge</h2>
@@ -572,6 +527,19 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
     </article>
     </div>
   </div>
+</section>
+<section class="cta-section" aria-labelledby="cta-title">
+<div class="max-w">
+<div class="cta-box reveal">
+<svg class="cta-bg-icon" width="180" height="180" aria-hidden="true"><use href="#i-bolt"/></svg>
+<h2 id="cta-title">Prêt à passer à l'électrique ?</h2>
+<p>Nos techniciens experts vous accompagnent de l'étude de faisabilité jusqu'à la mise en service de votre borne de recharge.</p>
+<div class="cta-actions">
+<a href="/devis.html" class="btn-cta-main">Mon devis personnalisé <svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a>
+<a href="tel:+33651078828" class="btn-cta-tel"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 06 51 07 88 28</a>
+</div>
+</div>
+</div>
 </section>
 </main>
 
@@ -896,8 +864,6 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 </div></footer>
 
 <!-- ✅ GSAP + ScrollTrigger -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
 <script>
 // Header shadow on scroll
@@ -949,177 +915,6 @@ if (window.innerWidth >= 768) closeMenu();
 });
 })();
 
-// Animations : GSAP + ScrollTrigger quand disponibles (dont le "scrub" vidéo du hero,
-// qui fait défiler les images de la vidéo au fil du scroll), avec repli natif complet
-// (IntersectionObserver) si le CDN échoue — jamais de contenu bloqué invisible.
-(function () {
-  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-  var stats = document.querySelectorAll('.stat-val[data-target]');
-  var video = document.getElementById('hero-video');
-
-  function statText(el) {
-    return el.getAttribute('data-target') + (el.getAttribute('data-suffix') || '');
-  }
-
-  function showEverythingNow() {
-    revealEls.forEach(function (e) { e.classList.add('in'); e.style.opacity = 1; e.style.transform = 'none'; });
-    stats.forEach(function (e) {
-      if (!e.dataset.counted) { e.dataset.counted = '1'; e.textContent = statText(e); }
-    });
-  }
-
-  // Ajoute les <source> et lance le chargement — mais seulement pour les visiteurs
-  // desktop, sans préférence "mouvement réduit" ni économiseur de données (l'image
-  // poster reste affichée sinon, sans aucun octet de vidéo téléchargé).
-  function enableHeroVideo() {
-    if (!video) return null;
-    var saveData = !!(navigator.connection && navigator.connection.saveData);
-    if (reduceMotion || saveData || window.innerWidth < 680) return null;
-    video.preload = 'auto';
-    var webm = document.createElement('source');
-    webm.src = video.getAttribute('data-webm'); webm.type = 'video/webm';
-    var mp4 = document.createElement('source');
-    mp4.src = video.getAttribute('data-mp4'); mp4.type = 'video/mp4';
-    video.appendChild(webm);
-    video.appendChild(mp4);
-    video.load();
-    return video;
-  }
-
-  function playVideoLoop(v) {
-    v.loop = true;
-    v.addEventListener('loadeddata', function () { v.classList.add('is-visible'); }, { once: true });
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});
-  }
-
-  function initVanilla() {
-    if (revealEls.length) {
-      if (!('IntersectionObserver' in window) || reduceMotion) {
-        revealEls.forEach(function (e) { e.classList.add('in'); });
-      } else {
-        var io = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) { entry.target.classList.add('in'); obs.unobserve(entry.target); }
-          });
-        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach(function (e) { io.observe(e); });
-        // Filet de sécurité : si un élément n'a jamais croisé le viewport (page jamais
-        // scrollée, onglet en arrière-plan, capture automatisée...), on l'affiche quand
-        // même après un délai plutôt que de le laisser invisible indéfiniment.
-        setTimeout(function () { revealEls.forEach(function (e) { e.classList.add('in'); }); io.disconnect(); }, 2500);
-      }
-    }
-    if (stats.length) {
-      var runCount = function (el) {
-        if (el.dataset.counted) return;
-        el.dataset.counted = '1';
-        var target = parseFloat(el.getAttribute('data-target'));
-        var suffix = el.getAttribute('data-suffix') || '';
-        if (reduceMotion) { el.textContent = target + suffix; return; }
-        var duration = 1400, start = null;
-        function step(ts) {
-          if (start === null) start = ts;
-          var progress = Math.min((ts - start) / duration, 1);
-          var eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(target * eased) + suffix;
-          if (progress < 1) requestAnimationFrame(step); else el.textContent = target + suffix;
-        }
-        requestAnimationFrame(step);
-      };
-      if (!('IntersectionObserver' in window)) {
-        stats.forEach(runCount);
-      } else {
-        var io2 = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) { if (entry.isIntersecting) { runCount(entry.target); obs.unobserve(entry.target); } });
-        }, { threshold: 0.4 });
-        stats.forEach(function (e) { io2.observe(e); });
-        setTimeout(function () { stats.forEach(runCount); io2.disconnect(); }, 2500);
-      }
-    }
-    var v = enableHeroVideo();
-    if (v) playVideoLoop(v);
-  }
-
-  function initGSAP() {
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.utils.toArray('.reveal').forEach(function (el) {
-      gsap.fromTo(el, { opacity: 0, y: 28 }, {
-        opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%' }
-      });
-    });
-    gsap.utils.toArray('.reveal-stagger').forEach(function (group) {
-      gsap.fromTo(group.children, { opacity: 0, y: 28 }, {
-        opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.1,
-        scrollTrigger: { trigger: group, start: 'top 85%' }
-      });
-    });
-    gsap.utils.toArray('.stat-val[data-target]').forEach(function (el) {
-      var target = parseFloat(el.getAttribute('data-target'));
-      var suffix = el.getAttribute('data-suffix') || '';
-      var obj = { val: 0 };
-      gsap.to(obj, {
-        val: target, duration: 1.4, ease: 'power3.out',
-        scrollTrigger: {
-          trigger: el, start: 'top 85%',
-          onEnter: function () { el.dataset.counted = '1'; }
-        },
-        onUpdate: function () { el.textContent = Math.round(obj.val) + suffix; }
-      });
-    });
-
-    // Filet de sécurité : si ScrollTrigger ne se déclenche jamais pour une raison ou
-    // une autre (page jamais scrollée, mesure de viewport ratée...), on force
-    // l'affichage après un délai plutôt que de laisser des éléments bloqués invisibles/à zéro.
-    setTimeout(function () {
-      revealEls.forEach(function (e) { e.classList.add('in'); gsap.set(e, { opacity: 1, y: 0 }); });
-      stats.forEach(function (e) {
-        if (!e.dataset.counted) { e.dataset.counted = '1'; e.textContent = statText(e); }
-      });
-    }, 3500);
-
-    // Vidéo du hero : le scroll "scrubbe" directement la lecture, comme un défilement
-    // d'images qui s'anime au fil du scroll plutôt qu'une lecture automatique classique.
-    var v = enableHeroVideo();
-    if (v) {
-      v.addEventListener('loadeddata', function () {
-        v.classList.add('is-visible');
-        v.pause();
-        gsap.to(v, {
-          currentTime: v.duration || 8,
-          ease: 'none',
-          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
-        });
-      }, { once: true });
-    }
-  }
-
-  function safeInit() {
-    try {
-      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !reduceMotion) {
-        initGSAP();
-      } else {
-        initVanilla();
-      }
-    } catch (e) {
-      // Si GSAP a démarré puis échoué en cours de route, on ne laisse rien à moitié
-      // configuré : tout s'affiche, et la vidéo repasse en lecture classique si besoin.
-      showEverythingNow();
-      if (video && video.children.length && !video.classList.contains('is-visible')) {
-        playVideoLoop(video);
-      }
-    }
-  }
-
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    safeInit();
-  } else {
-    window.addEventListener('load', safeInit);
-  }
-})();
 </script>
 </body>
 </html>

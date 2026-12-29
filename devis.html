@@ -104,9 +104,9 @@
   @media (min-width:860px){ .menu-btn { display:none; } }
 
   /* Layout */
-  main { position:relative; overflow:hidden; padding-block:60px 0; }
-  .hero { margin-bottom:42px; }
-  .hero h1 { font-family:var(--display); font-weight:700; font-size:clamp(32px,5vw,50px); line-height:1.06; letter-spacing:-0.025em; margin-top:18px; max-width:18ch; }
+  main { position:relative; overflow:hidden; padding-block:44px 72px; }
+  .hero { margin-bottom:32px; }
+  .hero h1 { font-family:var(--display); font-weight:700; font-size:clamp(32px,5vw,50px); line-height:1.06; letter-spacing:-0.025em; margin-top:18px; max-width:24ch; }
   .hero h1 .accent { background:linear-gradient(120deg,var(--emerald),var(--sky)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
   .hero p { font-size:clamp(16px,2vw,18px); color:var(--ink-soft); max-width:52ch; margin-top:18px; line-height:1.6; }
   .hero .current { width:300px; max-width:80%; margin-top:26px; }
@@ -174,6 +174,19 @@
   .foot-copy p { font-size:13px; color:rgba(61,74,62,0.65); text-align:center; }
 
   :focus-visible { outline:2px solid var(--blue); outline-offset:3px; border-radius:4px; }
+  .funnel-card { scroll-margin-top:94px; }
+  #funnel-footer { gap:12px; }
+  #funnel-footer .btn-main, #funnel-footer .btn-back { font-size:18px; padding-inline:24px; }
+  #funnel-footer .btn-back { white-space:nowrap; flex-shrink:0; }
+  #funnel-footer .is-waiting { opacity:.62; }
+  @media (max-width:600px) {
+    main { padding-top:24px; }
+    .hero { margin-bottom:22px; }
+    .hero h1 { font-size:27px; margin-top:12px; }
+    .hero p { font-size:16px; margin-top:10px; }
+    .hero .current { display:none; }
+    #funnel-footer .btn-main, #funnel-footer .btn-back { font-size:16px; padding-inline:16px; }
+  }
 
   /* ===================================================================
      STYLES DU TUNNEL — conservés à l'identique (utilisés par le HTML injecté)
@@ -297,9 +310,10 @@
             <div id="step-content" class="step-enter"></div>
           </div>
           <p id="submit-error" class="submit-error" role="alert" tabindex="-1" hidden></p>
+          <p id="step-missing" class="submit-error" role="alert" hidden></p>
           <div id="funnel-footer">
             <button id="prev-btn" class="btn-back" onclick="prev()">
-              <span class="material-symbols-outlined" style="font-size:18px">arrow_back</span> Retour
+              <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_back</span> Retour
             </button>
             <button id="next-btn" class="btn-main" onclick="nextStep()">
               Continuer <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
@@ -348,12 +362,6 @@
         </div>
       </aside>
     </div>
-
-    <!-- Partners -->
-    <div class="partners">
-      <span class="lab">Une solution adaptée à votre véhicule</span>
-      <span class="pw">Tesla</span><span class="pw">et à votre installation électrique</span><span class="pw">Renault</span>
-    </div>
   </div>
 </main>
 
@@ -397,6 +405,53 @@ const PUISSANCES = [
    ========================================================= */
 function isPro() { return state.logement === 'entreprise' || state.role === 'syndic'; }
 
+// La marque n'est demandée que si le véhicule est déjà choisi.
+function marqueOk() {
+  if (state.vehicule === 'projet') return true;
+  return !!state.marque && (state.marque !== 'Autre' || state.marqueAutre.trim().length > 0);
+}
+
+// Ce qui manque à l'étape en cours : [texte affiché, champ à atteindre].
+function missingFields() {
+  const missing = [];
+  const need = (ok, label, selector) => { if (!ok) missing.push([label, selector]); };
+  if (currentStep === 0) {
+    need(state.logement, 'le lieu d’installation', '[data-key="logement"]');
+    if (state.logement) need(state.role, 'votre statut (propriétaire, locataire…)', '[data-key="role"]');
+    if (state.logement === 'entreprise') need(state.entreprise.trim(), 'le nom de l’entreprise', '#devis-entreprise');
+    need(state.adresse.trim().length > 3, 'l’adresse du projet', '#devis-adresse');
+    need(/^\d{5}$/.test(state.codePostal), 'le code postal', '#devis-cp');
+    need(state.ville.trim().length > 1, 'la ville', '#devis-ville');
+  } else if (currentStep === 1) {
+    if (!isPro()) {
+      need(state.vehicule, 'votre situation (véhicule déjà là ou en projet)', '[data-key="vehicule"]');
+      need(marqueOk(), 'la marque du véhicule', '[data-key="marque"]');
+    }
+    need(state.puissance, 'la puissance (« Je ne sais pas » convient aussi)', '[data-key="puissance"]');
+    if (isPro()) need(state.nbBornes > 0, 'le nombre de bornes', '[data-key="nbBornes"]');
+  } else if (currentStep === 2) {
+    need(state.compteur, 'le type de compteur (« Je ne sais pas » convient aussi)', '[data-key="compteur"]');
+    if (!isPro()) need(state.distance, 'la distance entre le tableau et la borne', '[data-key="distance"]');
+    need(state.delai, 'le délai souhaité', '[data-key="delai"]');
+  } else if (currentStep === 4) {
+    need(state.nom.trim(), 'votre nom', '#devis-nom');
+    need(state.prenom.trim(), 'votre prénom', '#devis-prenom');
+    need(/^[0-9 +.]{8,}$/.test(state.telephone), 'un numéro de téléphone valide', '#devis-telephone');
+    need(/.+@.+\..+/.test(state.email), 'une adresse email valide', '#devis-email');
+    need(state.rgpd, 'votre accord pour être contacté', '[data-key="rgpd"]');
+  }
+  return missing;
+}
+
+function showMissing() {
+  const missing = missingFields();
+  const box = document.getElementById('step-missing');
+  box.textContent = 'Pour continuer, indiquez : ' + missing.map(item => item[0]).join(', ') + '.';
+  box.hidden = false;
+  const field = missing[0] && document.querySelector('#step-content ' + missing[0][1]);
+  if (field) { field.focus({ preventScroll: true }); field.scrollIntoView({ block: 'center' }); }
+}
+
 function canNext() {
   if (currentStep === 0)
     return !!state.logement && !!state.role && /^\d{5}$/.test(state.codePostal) &&
@@ -404,8 +459,7 @@ function canNext() {
       (state.logement !== 'entreprise' || state.entreprise.trim().length > 0);
   if (currentStep === 1) {
     if (isPro()) return !!state.puissance && state.nbBornes > 0;
-    const marqueOk = !!state.marque && (state.marque !== 'Autre' || state.marqueAutre.trim().length > 0);
-    return !!state.vehicule && marqueOk && !!state.puissance;
+    return !!state.vehicule && marqueOk() && !!state.puissance;
   }
   if (currentStep === 2) {
     if (isPro()) return !!state.compteur && !!state.delai;
@@ -651,11 +705,13 @@ function setMail(val) { softUpdate('email', val); }
    ========================================================= */
 function focusStepTitle() {
   const title = document.querySelector('#step-content h2');
-  if (title) { title.tabIndex = -1; title.focus(); }
+  if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+  document.querySelector('.funnel-card').scrollIntoView({ block: 'start' });
 }
 
 function nextStep() {
-  if (!canNext() || isSubmitting) return;
+  if (isSubmitting) return;
+  if (!canNext()) { showMissing(); return; }
   if (currentStep < STEPS.length - 1) {
     goingBack = false;
     stepTransition = true;
@@ -745,6 +801,7 @@ function render() {
   updateFooter();
   const content = document.getElementById('step-content');
   if (stepTransition) {
+    document.getElementById('step-missing').hidden = true;
     content.classList.remove('step-enter', 'step-enter-back');
     void content.offsetWidth;
     content.classList.add(goingBack ? 'step-enter-back' : 'step-enter');
@@ -774,7 +831,12 @@ function updateFooter() {
   const nextBtn = document.getElementById('next-btn');
   if (!prevBtn || !nextBtn) return;
   prevBtn.disabled = currentStep === 0;
-  nextBtn.disabled = !canNext() || isSubmitting;
+  // Le bouton reste actif : un clic trop tôt explique ce qui manque.
+  const ready = canNext();
+  nextBtn.disabled = isSubmitting;
+  nextBtn.classList.toggle('is-waiting', !ready);
+  const missingBox = document.getElementById('step-missing');
+  if (missingBox && ready) missingBox.hidden = true;
   if (isSubmitting)
     nextBtn.innerHTML = '<span class="material-symbols-outlined spinner" style="font-size:18px">sync</span> Envoi…';
   else if (currentStep === STEPS.length - 1)
@@ -952,7 +1014,7 @@ function renderStep4() {
       + '<span class="material-symbols-outlined" style="font-size:24px;color:#64748b">upload</span>'
       + '<div style="margin-top:0.5rem;font-size:0.875rem;font-weight:500;color:#0f172a">' + t.label + '</div>'
       + '<div style="font-size:0.75rem;color:#64748b">Cliquer pour ajouter</div>'
-      + '<input type="file" accept="image/*" capture="environment" multiple onchange="handlePhotos(this.files)" style="position:absolute;inset:0;opacity:0;cursor:pointer" />'
+      + '<input type="file" accept="image/*" multiple onchange="handlePhotos(this.files)" style="position:absolute;inset:0;opacity:0;cursor:pointer" />'
       + '</label>';
   });
   h += '</div>';
@@ -1006,6 +1068,12 @@ function renderSuccess() {
 /* =========================================================
    INIT
    ========================================================= */
+// Choix déjà fait sur une autre page : /devis.html?projet=domicile|copropriete|entreprise
+const projet = new URLSearchParams(window.location.search).get('projet');
+if (['domicile', 'copropriete', 'entreprise'].includes(projet)) {
+  state.logement = projet;
+  if (projet === 'entreprise') state.role = 'entreprise';
+}
 stepTransition = true;
 render();
 
