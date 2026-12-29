@@ -178,3 +178,81 @@ main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(4,30,47,.94
 .fiche-corps { fill:#fff; stroke:#06324c; stroke-width:2; }
 .fiche-bague { stroke:#2ecc71; stroke-width:3; }
 @media(prefers-reduced-motion:reduce) { .prise-volet { display:none; } .prise-pin { fill:#5fe39a; } }
+
+/* ---------- Animations communes à toutes les pages (voir site-effects.js) ----------
+   Rien n'est masqué par défaut : un navigateur qui ne connaît pas un effet affiche la page normale. */
+.barre-lecture { position:fixed; z-index:60; left:0; top:0; width:100%; height:3px; background:linear-gradient(90deg,#006d37,#2ecc71 60%,#5cb8fd); transform:scaleX(0); transform-origin:left; pointer-events:none; }
+.place-open { position:absolute; inset:0; z-index:2; width:100%; height:100%; padding:0; border:0; border-radius:inherit; background:none; cursor:zoom-in; }
+.place-open:focus-visible { outline:3px solid #2ecc71; outline-offset:-5px; }
+.place-open::after { content:""; position:absolute; right:14px; top:14px; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306324c' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 5h5v5M10 19H5v-5M19 5l-6 6M5 19l6-6'/%3E%3C/svg%3E") center/18px no-repeat; }
+.vue { width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:transparent; color:#fff; overflow:hidden; overscroll-behavior:contain; }
+.vue::backdrop { background:rgba(3,22,35,.94); }
+.vue-cadre { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:76px 16px 24px; }
+.vue figure { margin:0; width:min(1180px,100%,calc((100dvh - 230px)*16/9)); }
+.vue img { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:18px; background:#06324c; }
+.vue figcaption { margin-top:14px; text-align:center; font:400 16px/1.45 Inter,Arial,sans-serif; color:rgba(255,255,255,.88); }
+.vue figcaption strong { display:block; font:600 20px/1.3 Montserrat,Arial,sans-serif; color:#fff; }
+.vue-nav { display:flex; align-items:center; gap:18px; font:500 15px/1 Inter,Arial,sans-serif; font-variant-numeric:tabular-nums; }
+.vue button { display:grid; place-items:center; width:48px; height:48px; padding:0; border:1.5px solid rgba(255,255,255,.4); border-radius:50%; background:rgba(255,255,255,.08); color:#fff; cursor:pointer; }
+.vue button svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.vue button:focus-visible { outline:3px solid #2ecc71; outline-offset:3px; }
+.vue .vue-fermer { position:absolute; right:16px; top:16px; }
+@media (hover:hover) { .vue button:hover { background:#2ecc71; border-color:#2ecc71; color:#00210c; } }
+
+@media (prefers-reduced-motion:no-preference) {
+  /* Passage d'une page à l'autre : l'en-tête reste en place, le contenu se remplace en douceur. */
+  @view-transition { navigation:auto; }
+  .header { view-transition-name:entete; }
+  ::view-transition-group(entete) { z-index:2; }
+  ::view-transition-old(root) { animation:page-sort .16s ease-in both; }
+  ::view-transition-new(root) { animation:page-entre .34s cubic-bezier(.16,1,.3,1) both; }
+
+  /* Micro-interactions */
+  .place-open::after { transition:scale .25s cubic-bezier(.34,1.56,.64,1); }
+  .vue button { transition:background .2s,border-color .2s,color .2s,scale .15s; }
+  .vue button:active, .fz .fz-opt:active { scale:.95; }
+  .fz .fz-opt, .fz .fz-next { transition:border-color .15s,background .15s,color .15s,box-shadow .15s,scale .15s; }
+  .fz .fz-opt[aria-pressed=true] { animation:choix .32s cubic-bezier(.34,1.56,.64,1); }
+  .fz .fz-next:active { scale:.97; }
+  .fz .fz-field input { transition:border-color .2s,box-shadow .2s; }
+  .faq-q svg, summary { transition:color .2s; }
+  @supports selector(::details-content) {
+    details:not(.site-mobile-nav) { interpolate-size:allow-keywords; }
+    details:not(.site-mobile-nav)::details-content { height:0; overflow:clip; transition:height .32s cubic-bezier(.16,1,.3,1),content-visibility .32s allow-discrete; }
+    details[open]:not(.site-mobile-nav)::details-content { height:auto; }
+  }
+  @media (hover:hover) {
+    .place:hover .place-open::after { scale:1.14; }
+    .fz .fz-tiles .fz-opt:hover .fz-ic { animation:saut .45s cubic-bezier(.34,1.56,.64,1); }
+    a[href^="tel:"]:hover svg { animation:sonne .5s ease; }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .penche { transition:rotate .45s cubic-bezier(.16,1,.3,1); }
+    .penche.suit { transition:rotate .1s linear; }
+    .penche-cadre { perspective:1100px; }
+    .halo { position:relative; }
+    .halo::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(260px circle at var(--hx,50%) var(--hy,50%),rgba(46,204,113,.2),transparent 70%); }
+    .halo:hover::before { opacity:1; }
+  }
+
+  /* Parties et images liées au défilement. */
+  @supports (animation-timeline:view()) {
+    .home-section.tint, .home-section.white, .ui-main .proc.section, .ui-main .pow.section, .adv.section, .services.section, .ui-main .bento.section, .ui-main .process.section {
+      animation:partie-ouvre linear both; animation-timeline:view(); animation-range:entry 0% entry 55%; }
+    .cta-box { animation:cadre-monte linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+    .place, .svc, .sol-media { view-timeline:--cadre block; }
+    .place img, .svc-bg, .sol-media img { animation:profondeur linear both; animation-timeline:--cadre; }
+    .home-hero { view-timeline:--haut block; }
+    .home-hero .hero-video { animation:haut-recule linear both; animation-timeline:--haut; animation-range:exit 0% exit 100%; }
+  }
+}
+@keyframes page-sort { to { opacity:0; } }
+@keyframes page-entre { from { opacity:0; transform:translateY(18px); } }
+@keyframes choix { 40% { scale:1.045; } }
+@keyframes saut { 40% { translate:0 -5px; } }
+@keyframes sonne { 20%,60% { rotate:-14deg; } 40%,80% { rotate:14deg; } }
+@keyframes partie-ouvre { from { clip-path:inset(0 5% 0 5% round 56px 56px 0 0); } to { clip-path:inset(0 0 0 0 round 0 0 0 0); } }
+@keyframes cadre-monte { from { scale:.93; } to { scale:1; } }
+@keyframes profondeur { from { translate:0 -5%; scale:1.12; } to { translate:0 5%; scale:1.12; } }
+@keyframes haut-recule { to { translate:0 14%; } }
+@media print { .barre-lecture { display:none; } }
