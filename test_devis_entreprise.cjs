@@ -1,40 +1,45 @@
+// Parcours du formulaire (questions posées, champs demandés) et contenu envoyé au CRM, sans réseau.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const form = require('./devis-funnel.js');
 
-const source = fs.readFileSync('devis.html', 'utf8');
-const script = [...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
-  .map(m => m[1]).find(s => s.includes('function renderStep1()'));
-const context = vm.createContext({ console, setTimeout, clearTimeout, document: { addEventListener() {} } });
-vm.runInContext(script.slice(0, script.indexOf('/* =========================================================\n   INIT')), context);
-vm.runInContext(`
-  fullRender = () => {}; quickUpdate = () => {};
-  if (!renderStep1().includes('Entreprise')) throw Error('missing business option');
-  setLogement('entreprise'); state.codePostal = '95200'; state.adresse = '8 rue de Paris'; state.ville = 'Sarcelles';
-  if (canNext()) throw Error('missing company');
-  state.entreprise = 'Entreprise Exemple';
-  if (!isPro() || !canNext() || state.role !== 'entreprise') throw Error('business step 1');
-  currentStep = 1;
-  if (canNext()) throw Error('missing project requirements');
-  state.puissance = '22'; state.nbBornes = 4;
-  if (!canNext() || renderStep2().includes('Marque du véhicule') || !renderStep2().includes('Combien de bornes')) throw Error('business step 2');
-  currentStep = 2; state.compteur = 'tri'; state.delai = '1m';
-  if (!canNext() || renderStep3().includes('Distance entre')) throw Error('business step 3');
-  setLogement('domicile'); currentStep = 0;
-  if (isPro() || canNext() || state.role !== '') throw Error('reset household role');
-  state.role = 'proprietaire';
-  if (!canNext()) throw Error('household step 1');
-  currentStep = 1;
-  if (canNext()) throw Error('household vehicle requirements');
-  state.vehicule = 'oui'; state.marque = 'Tesla';
-  if (!canNext()) throw Error('household step 2');
-  setLogement('copropriete'); state.role = 'syndic';
-  if (!isPro()) throw Error('syndic regression');
-  if (renderStep5().includes('devis-cp') || renderStep5().includes('devis-ville') || renderStep5().includes('devis-adresse')) throw Error('duplicate address');
-  if ((renderStep1().match(/id="devis-cp"/g) || []).length !== 1) throw Error('postal field count');
-  if (renderStep1().includes('<datalist')) throw Error('native suggestions regression');
+const ids = s => form.visibleScreens(s).map(screen => screen.id).join(' ');
+const fill = (s, values) => { for (const [key, val] of Object.entries(values)) form.choose(s, key, val); return s; };
+const contact = { adresse: '8 rue de Paris', codePostal: '95200', ville: 'Sarcelles', nom: ' Dupont ', prenom: 'Jean', telephone: '0600000000', email: 'test@example.invalid', rgpd: true };
 
-`, context);
+const home = fill(form.newState(), { logement: 'domicile' });
+assert.equal(ids(home), 'logement role adresse vehicule marque puissance compteur distance delai photos contact');
+fill(home, { role: 'proprietaire', vehicule: 'oui', marque: 'Autre', puissance: '7.4', compteur: 'mono', distance: '<5', delai: 'asap', ...contact });
+assert.deepEqual(form.allMissing(home).map(m => m[1]), ['marqueAutre']);
+home.marqueAutre = 'Volkswagen ID.3';
+assert.equal(form.allMissing(home).length, 0);
+assert.equal(form.payload(home, []).marque, 'Volkswagen ID.3');
+assert.equal(form.payload(home, []).nom, 'Dupont');
+home.vehicule = 'projet';
+assert.ok(!ids(home).includes('marque'), 'pas de marque pour un véhicule en projet');
+assert.equal(form.payload(home, []).marque, '');
+
+const pro = fill(form.newState(), { logement: 'entreprise' });
+assert.equal(ids(pro), 'logement adresse puissance nbBornes compteur delai photos contact');
+assert.equal(pro.role, 'entreprise');
+fill(pro, { puissance: '22', nbBornes: '4', compteur: 'tri', delai: '1m', ...contact });
+assert.deepEqual(form.allMissing(pro).map(m => m[1]), ['entreprise']);
+pro.entreprise = 'Entreprise Exemple';
+assert.equal(form.allMissing(pro).length, 0);
+assert.equal(form.payload(pro, []).nbBornes, 4);
+
+const syndic = fill(form.newState(), { logement: 'copropriete', role: 'syndic' });
+assert.equal(ids(syndic), 'logement role adresse puissance nbBornes compteur delai photos contact');
+form.choose(syndic, 'logement', 'copropriete');
+assert.equal(syndic.role, 'syndic', 'retoucher le même choix garde le statut');
+form.choose(syndic, 'logement', 'domicile');
+assert.equal(syndic.role, '', 'changer de lieu redemande le statut');
+
+for (const [key, bad] of [['codePostal', '9520'], ['telephone', '12'], ['email', 'jean'], ['rgpd', false]]) {
+  const s = Object.assign(form.newState(), pro, { [key]: bad });
+  assert.deepEqual(form.allMissing(s).map(m => m[1]), [key]);
+}
 
 (async () => {
   let captured;

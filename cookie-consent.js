@@ -35,31 +35,23 @@
     var style = document.createElement('style');
     style.id = 'irvohm-consent-style';
     style.textContent =
-      '#irvohm-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9998;' +
-      'background:#fffdf9;border:1px solid rgba(187,203,187,0.4);border-radius:18px;' +
-      'box-shadow:0 20px 50px rgba(7,34,26,0.18);padding:20px 22px;' +
-      'max-width:560px;margin-inline:auto;font-family:"Inter",system-ui,sans-serif;' +
-      'opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease}' +
-      '#irvohm-consent.irvohm-in{opacity:1;transform:none}' +
-      '#irvohm-consent p{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:#4a463b}' +
-      '#irvohm-consent a{color:#006d37;font-weight:600;text-decoration:underline}' +
-      '#irvohm-consent-actions{display:flex;flex-wrap:wrap;gap:10px}' +
-      '#irvohm-consent button{font-family:inherit;font-size:13.5px;font-weight:600;border-radius:10px;' +
-      'padding:11px 20px;cursor:pointer;border:none;transition:transform .15s ease,opacity .2s ease}' +
-      '#irvohm-consent button:hover{transform:translateY(-1px)}' +
-      '#irvohm-accept-cookies{background:linear-gradient(120deg,#006d37,#006397);color:#fff;flex:1}' +
-      '#irvohm-refuse-cookies{background:#f2ebdf;color:#1b1a16;flex:1}' +
-      '#irvohm-consent-reopen{position:fixed;left:16px;bottom:16px;z-index:9997;width:44px;height:44px;' +
-      'border-radius:50%;background:#fffdf9;border:1px solid rgba(187,203,187,0.5);' +
-      'box-shadow:0 10px 26px rgba(7,34,26,0.14);cursor:pointer;font-size:20px;' +
-      'display:none;align-items:center;justify-content:center;padding:0}' +
-      '@media (min-width:1000px){#irvohm-consent{left:auto;right:24px;bottom:24px;max-width:420px}}' +
-      '@media (max-width:768px){#irvohm-consent{left:10px;right:10px;bottom:10px;padding:14px 16px;border-radius:14px}' +
-      '#irvohm-consent p{font-size:13px;line-height:1.45;margin-bottom:10px}' +
-      '#irvohm-consent button{min-height:44px;padding:8px 16px}' +
-      /* Au-dessus du bouton devis fixe, quand la page en a un. */
-      'body.devis-bar-on #irvohm-consent{bottom:calc(80px + env(safe-area-inset-bottom))}' +
-      '.sf-bottom #irvohm-consent-reopen{position:static;box-shadow:none}}';
+      '#irvohm-consent{position:fixed;left:16px;bottom:16px;z-index:89;display:flex;align-items:center;gap:6px 14px;' +
+      'background:#fffdf9;border:1px solid #ddd3c1;border-radius:12px;box-shadow:0 6px 20px rgba(7,34,26,.12);' +
+      'padding:6px 8px 6px 14px;font-family:Inter,Arial,sans-serif;opacity:0;transition:opacity .4s ease}' +
+      '#irvohm-consent.irvohm-in{opacity:1}' +
+      '#irvohm-consent p{margin:0;font-size:13px;line-height:1.4;color:#4a463b}' +
+      '#irvohm-consent a{color:#4a463b;text-decoration:underline}' +
+      '#irvohm-consent-actions{display:flex;gap:4px;flex:none}' +
+      /* Accepter et Refuser ont exactement la même présentation. */
+      '#irvohm-consent button{font:600 13px/1.3 Inter,Arial,sans-serif;min-height:44px;padding:8px 10px;border:0;' +
+      'border-radius:8px;background:none;color:#006d37;cursor:pointer}' +
+      '#irvohm-consent button:hover{background:#eef6f0}' +
+      '#irvohm-consent-reopen{border:0;background:none;padding:8px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}' +
+      '@media (max-width:768px){#irvohm-consent{left:8px;right:8px;bottom:8px;justify-content:space-between;padding-left:12px}' +
+      /* Au-dessus de la barre fixe, quand la page en a une. */
+      'body.devis-bar-on #irvohm-consent{bottom:calc(78px + env(safe-area-inset-bottom))}}' +
+      /* Jamais par-dessus un formulaire en cours. */
+      'body:has(.fz-started) #irvohm-consent{display:none}';
     document.head.appendChild(style);
   }
 
@@ -69,8 +61,7 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Consentement aux cookies');
     el.innerHTML =
-      '<p>Nous utilisons des cookies Google Analytics pour mesurer l\'audience du site. Aucun cookie publicitaire. ' +
-      '<a href="/politique-confidentialite.html">En savoir plus</a></p>' +
+      '<p>Cookies de mesure d\'audience, sans publicité. <a href="/politique-confidentialite.html">Détails</a></p>' +
       '<div id="irvohm-consent-actions">' +
       '<button type="button" id="irvohm-refuse-cookies">Refuser</button>' +
       '<button type="button" id="irvohm-accept-cookies">Accepter</button>' +
@@ -82,9 +73,7 @@
     var btn = document.createElement('button');
     btn.id = 'irvohm-consent-reopen';
     btn.type = 'button';
-    btn.setAttribute('aria-label', 'Gérer mes préférences de cookies');
-    btn.title = 'Gérer mes préférences de cookies';
-    btn.textContent = '🍪';
+    btn.textContent = 'Gérer les cookies';
     return btn;
   }
 
@@ -95,9 +84,8 @@
     }
    injectStyles();
     var reopenBtn = buildReopenButton();
-    // Sur téléphone, le bouton prend place en bas du pied de page pour ne rien recouvrir.
-    var footerEnd = window.matchMedia('(max-width:768px)').matches && document.querySelector('.site-footer .sf-bottom');
-    (footerEnd || document.body).appendChild(reopenBtn);
+    // Le choix reste modifiable depuis le bas du pied de page, sans bouton flottant.
+    (document.querySelector('.site-footer .sf-bottom') || document.body).appendChild(reopenBtn);
 
     var banner = null;
 
@@ -106,7 +94,6 @@
       banner = buildBanner();
       document.body.appendChild(banner);
       requestAnimationFrame(function () { banner.classList.add('irvohm-in'); });
-      reopenBtn.style.display = 'none';
 
       document.getElementById('irvohm-accept-cookies').addEventListener('click', function () {
         storeChoice('granted');
@@ -127,7 +114,6 @@
         if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
         banner = null;
       }, 350);
-      reopenBtn.style.display = 'flex';
     }
 
     reopenBtn.addEventListener('click', function () {
@@ -135,14 +121,9 @@
     });
 
     var stored = getStoredChoice();
-    if (stored === 'granted') {
-      gtagUpdate(true);
-      reopenBtn.style.display = 'flex';
-    } else if (stored === 'denied') {
-      reopenBtn.style.display = 'flex';
-    } else {
-      showBanner();
-    }
+    if (stored === 'granted') gtagUpdate(true);
+    // Première visite : on laisse d'abord regarder la page.
+    else if (stored !== 'denied') setTimeout(showBanner, 4000);
   }
 
   if (document.readyState === 'loading') {

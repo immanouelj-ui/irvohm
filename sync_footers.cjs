@@ -15,6 +15,58 @@ function addFaqLink(html) {
   });
 }
 
+// Le mot « devis » revenait sur presque tous les boutons : chaque bouton dit maintenant ce qu'il fait.
+const articleLabels = ['Décrire mon projet', 'Étudier mon installation', 'Lancer mon projet'];
+function varyButtons(html, name) {
+  return html
+    .replace(/(class="(?:cta-pill|mob-cta)">)Devis gratuit/g, '$1Étude gratuite')
+    .replace(/(class="btn-emerald">)Mon devis personnalisé/g, '$1Parler de mon projet')
+    .replace(/(class="btn-solid">)Demander un devis gratuit/g, '$1' + articleLabels[name.length % articleLabels.length]);
+}
+
+// Pages locales : même haut de page que l'accueil (formulaire, câble animé, preuves, étapes).
+const formCard = fs.readFileSync(path.join(root, 'components/devis-card.html'), 'utf8').trim();
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const homePart = (pattern, label) => {
+  const match = home.match(pattern);
+  if (!match) throw new Error(`Accueil : ${label} introuvable`);
+  return match[0];
+};
+const cable = homePart(/<svg class="home-cable"[\s\S]*?<\/svg>/, 'câble');
+const proofBand = homePart(/<section class="proof-band"[\s\S]*?<\/section>/, 'bande de preuves').replace('max-w px-page', 'wrap');
+const localAssets = '<link rel="stylesheet" href="/devis-funnel.css"/>\n<link rel="stylesheet" href="/site-design.css"/>\n'
+  + '<script src="/devis-funnel.js" defer></script>\n<script src="/site-local.js" defer></script>\n';
+const heroActions = /<div class="hero-cta load l4">\s*<a href="devis\.html" class="btn-solid">[\s\S]*?<\/a>\s*<a href="tel:[^>]*>[\s\S]*?<\/a>\s*<\/div>\s*<div class="proof load l5">([\s\S]*?)<\/p>\s*<\/div>\s*<\/div>/;
+const stepList = /<div style="max-width:700px;[^"]*" class="stagger">\s*((?:<div style="display:flex;gap:20px[\s\S]*?<\/p>\s*<\/div>\s*<\/div>\s*){4})<\/div>/;
+
+let localPages = 0;
+function upgradeLocalPage(html, name) {
+  if (!html.includes('<section class="hero has-photo"') || !html.includes('class="mob-cta"') || html.includes('data-devis-funnel')) return html;
+  const fail = what => { throw new Error(`Page locale ${name} : ${what}`); };
+  const actions = html.match(heroActions) || fail('boutons du haut de page introuvables');
+  const area = /réalisées en [^<]+/.exec(actions[1]);
+  // Trois éléments de fil d'Ariane ou plus : page de commune. Deux : département, sans ville à suggérer.
+  const crumbs = html.match(/<ol class="breadcrumb">([\s\S]*?)<\/ol>/) || fail('fil d’Ariane introuvable');
+  const city = (crumbs[1].match(/<li/g).length >= 5 && /breadcrumb-current">([^<]+)</.exec(crumbs[1]) || [])[1];
+  const form = city ? formCard.replace('data-devis-funnel', () => `data-devis-funnel data-ville="${city.trim().replace(/"/g, '&quot;')}"`) : formCard;
+  html = html
+    .replace(actions[0], () => '</div>\n' + form)
+    .replace('<section class="hero has-photo"', '<section class="hero has-photo hero-form"')
+    .replace('<div class="hero-photo-overlay" aria-hidden="true"></div>', overlay => overlay + '\n    ' + cable);
+  const heroEnd = html.indexOf('</section>', html.indexOf('hero-form')) + '</section>'.length;
+  html = html.slice(0, heroEnd) + '\n\n  ' + (area ? proofBand.replace('installations réalisées', 'installations ' + area[0]) : proofBand) + html.slice(heroEnd);
+  html = html.replace(stepList, (block, items) => {
+    const steps = [...items.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/g)];
+    if (steps.length !== 4) fail('étapes illisibles');
+    return '<ol class="charge-steps">' + steps.map((step, i) =>
+      `<li class="charge-step is-on"><span class="charge-dot" aria-hidden="true">${i + 1}</span><h3>${step[1]}</h3><p>${step[2]}</p></li>`).join('\n') + '</ol>';
+  });
+  // Les boutons ramènent au formulaire de la page. Les liens dans les textes ne changent pas.
+  html = html.replace(/<a href="devis\.html" class="(cta-pill|btn-emerald)"/g, '<a href="#mon-projet" class="$1"');
+  localPages += 1;
+  return html.replace('</head>', () => localAssets + '</head>');
+}
+
 function syncDirectory(directory) {
   let count = 0;
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -34,11 +86,12 @@ function syncDirectory(directory) {
     if (!output.includes('href="/site-chrome.css"')) {
       output = output.replace('</head>', stylesheet + '</head>');
     }
-    output = addFaqLink(output);
+    output = varyButtons(upgradeLocalPage(addFaqLink(output), entry.name), entry.name);
     if (output !== source) fs.writeFileSync(filename, output);
     count += 1;
   }
   return count;
 }
 
-console.log(`${syncDirectory(root)} pieds de page synchronisés.`);
+const synced = syncDirectory(root);
+console.log(`${synced} pieds de page synchronisés, ${localPages} pages locales avec le formulaire.`);
