@@ -48,18 +48,13 @@
       });
     });
 
-    // Formulaire de l'accueil : entrée, puis courant qui circule dans le câble.
+    // Formulaire de l'accueil : entrée (le câble est animé par site-buttons.js).
     var card = document.querySelector('.home-hero .fz');
     if (card) {
       gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from(card, { autoAlpha: 0, x: 48, duration: 0.9, clearProps: 'all' }, 0.15)
         .from(card.querySelectorAll('.fz-opt'), { autoAlpha: 0, y: 18, duration: 0.5, stagger: 0.09, clearProps: 'all' }, 0.5);
     }
-    gsap.utils.toArray('.cable-live').forEach(function (path) {
-      var length = path.getTotalLength();
-      gsap.set(path, { strokeDasharray: '90 ' + length, strokeDashoffset: 90 });
-      gsap.to(path, { strokeDashoffset: -length, duration: 4.2, ease: 'none', repeat: -1, repeatDelay: 0.6 });
-    });
 
     // Léger effet de profondeur sur les photos.
     gsap.utils.toArray('[data-parallax]').forEach(function (el) {

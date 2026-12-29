@@ -148,6 +148,15 @@
       + '<p class="fz-help">Installation : ' + esc([s.adresse, s.codePostal + ' ' + s.ville].join(', ')) + '</p>';
   }
 
+  // Prise T2S : un contact s'allume à mesure que la demande avance.
+  function socket(progress) {
+    var lit = Math.round(progress * 7);
+    return '<svg class="fz-prise" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.6 5.4H25.4A14 14 0 1 1 6.6 5.4Z"/>'
+      + [[12.4, 10.3, 1.6], [19.6, 10.3, 1.6], [8.4, 16, 2.4], [16, 16, 2.4], [23.6, 16, 2.4], [12, 22.3, 2.4], [20, 22.3, 2.4]].map(function (p, i) {
+        return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"' + (i < lit ? ' class="on"' : '') + '/>';
+      }).join('') + '</svg>';
+  }
+
   /* ---------- Page ---------- */
   function mount(root) {
     var s = newState(), index = 0, timer = 0, busy = false, cityHint = root.getAttribute('data-ville') || '';
@@ -163,7 +172,7 @@
       var done = !missingFor(screen, s).length;
       root.classList.toggle('fz-started', index > 0);
       root.innerHTML = '<div class="fz-head"><p class="fz-phase" role="status">' + (index ? 'Étape ' + (screen.phase + 1) + ' sur ' + PHASES.length + ' · ' + PHASES[screen.phase] : 'Gratuit, sans engagement') + '</p>'
-        + '<div class="fz-track" aria-hidden="true"><span style="width:' + Math.round(index / screens.length * 100) + '%"></span></div></div>'
+        + '<div class="fz-track" aria-hidden="true"><span style="width:' + Math.round(index / screens.length * 100) + '%"></span></div>' + socket(index / screens.length) + '</div>'
         + '<div class="fz-body ' + (direction || '') + '"><h2 class="fz-title" tabindex="-1">' + value(screen.title, s) + '</h2>'
         + (screen.hint ? '<p class="fz-hint">' + screen.hint + '</p>' : '')
         + (screen.render ? screen.render(s) : renderOptions(screen, s)) + '</div>'
