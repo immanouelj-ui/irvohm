@@ -165,7 +165,7 @@ main .hero.hero-form:not(:has(.hero-credit)) { padding-bottom:120px; }
 @media (max-width:767px) { .ui-main .bento-grid { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:380px) { .ui-main .bento-stats { grid-template-columns:1fr; } }
 
-/* Accueil : nos réalisations */
+/* Accueil : exemples d’installation */
 .places-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
 @media (min-width:1101px) { .place:nth-child(-n+2) { grid-column:span 2; aspect-ratio:16/9; } .place:nth-child(n+3) strong { font-size:18px; } .place:nth-child(n+3) figcaption { left:18px; right:18px; bottom:14px; } }
 .place { position:relative; margin:0; overflow:hidden; border-radius:22px; aspect-ratio:4/3; background:#06324c; box-shadow:0 14px 36px rgba(6,50,76,.14); }
@@ -176,7 +176,7 @@ main .hero.hero-form:not(:has(.hero-credit)) { padding-bottom:120px; }
 .place span { display:block; margin-top:2px; font-size:15px; line-height:1.45; color:rgba(255,255,255,.92); }
 .places-note { margin-top:16px; font-size:14px; color:#35505c; }
 @media (hover:hover) { .place:hover img { transform:scale(1.05); } }
-@media (max-width:1100px) { .places-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:1100px) { .places-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:560px) {
   /* Sur téléphone : on fait défiler les images de côté, la page reste courte. */
   .places-grid { display:flex; gap:12px; margin-inline:-16px; padding:0 16px 14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:16px; }
