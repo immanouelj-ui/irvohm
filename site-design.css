@@ -190,3 +190,7 @@ main .hero.hero-form:not(:has(.hero-credit)) { padding-bottom:120px; }
 .city-done ul { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 0; padding:0; list-style:none; }
 .city-done a { display:flex; align-items:center; min-height:44px; padding:0 18px; border-radius:22px; background:#fff; border:1px solid #b9dcc8; color:#06324c; font-size:15px; font-weight:600; text-decoration:none; }
 .city-done a:hover, .city-done a:focus-visible { border-color:#06324c; }
+
+/* Titres animés mot par mot (site-motion.js) */
+.mot { display:inline-block; overflow:clip; overflow-clip-margin:.18em; vertical-align:top; }
+.mot > span { display:inline-block; }

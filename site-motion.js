@@ -33,6 +33,24 @@
 
   function init() {
     gsap.utils.toArray('.reveal').forEach(function (el) { enter(el, {}); });
+
+    // Titres de partie : les mots montent l'un après l'autre, puis le texte d'origine est remis.
+    gsap.utils.toArray('.home-head h2, .reveal > h2').forEach(function (title) {
+      if (title.children.length) return;
+      var text = title.textContent;
+      title.innerHTML = '';
+      text.trim().split(/\s+/).forEach(function (word, i) {
+        if (i) title.appendChild(document.createTextNode(' '));
+        var mask = document.createElement('span'), inner = document.createElement('span');
+        mask.className = 'mot'; inner.textContent = word;
+        mask.appendChild(inner); title.appendChild(mask);
+      });
+      gsap.from(title.querySelectorAll('.mot > span'), {
+        yPercent: 110, duration: 0.8, ease: 'power3.out', stagger: 0.05,
+        scrollTrigger: { trigger: title, start: 'top 86%', once: true },
+        onComplete: function () { title.textContent = text; }
+      });
+    });
     gsap.utils.toArray('.stagger, .reveal-stagger').forEach(function (group) {
       enter(Array.from(group.children), { trigger: group, stagger: 0.1, y: 34 });
     });
