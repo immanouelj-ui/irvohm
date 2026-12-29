@@ -22,7 +22,9 @@ Le formulaire de demande est l’action principale. Il est présent en entier su
 
 Au déploiement, `sync_footers.cjs` assemble les pages locales : pied de page, FAQ dans les menus, haut de page de l’accueil (formulaire, câble, preuves), étapes animées (`site-local.js`, sans GSAP) et noms de boutons variés. Leurs fichiers source gardent donc l’ancien haut de page. Pour les voir telles qu’en ligne, copier le dépôt ailleurs et y lancer `node sync_footers.cjs`.
 
-Les boutons de devis suivent la souris (`site-buttons.js`, sans dépendance, chargé par le pied de page partagé ; styles `.aimant` dans `site-chrome.css`). L’effet est coupé sur écran tactile et avec « réduire les animations ».
+Boutons « câble et vague » (`site-buttons.js`, sans dépendance, chargé par le pied de page partagé ; styles `.branche` dans `site-chrome.css`) : la couleur se répand depuis la souris et une fiche Type 2 se branche à la prise T2S. Le scénario (`scenes`) change à chaque fois, et la fiche n’arrive que là où la place est libre. Sans souris, l’effet se joue quand le bouton arrive à l’écran. Il est coupé avec « réduire les animations ».
+
+Couleurs : bleu nuit `#06324c` pour les fonds sombres, vert pâle `#dff3e6` et `#f4fbf7` pour les fonds clairs. Les pages locales gardent les anciennes valeurs dans leur source ; `sync_footers.cjs` les remplace au déploiement.
 
 ## Responsive et utilisation du devis
 

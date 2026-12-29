@@ -1,5 +1,5 @@
 /* Shared footer, scoped to avoid changing municipal page layouts. */
-.site-footer { background:#f2f4f6; color:#191c1e; padding:56px 24px 24px; font:400 15px/1.6 Inter,Arial,sans-serif; }
+.site-footer { background:#dff3e6; color:#191c1e; padding:56px 24px 24px; font:400 15px/1.6 Inter,Arial,sans-serif; }
 .site-footer * { box-sizing:border-box; }
 .site-footer .sf-wrap { max-width:1240px; margin:auto; }
 .site-footer .sf-grid { display:grid; grid-template-columns:1.35fr 1fr 1fr 1.15fr; gap:32px; }
@@ -124,14 +124,14 @@ main :is(p,li) > a:not([class]):not(:has(svg)) { text-decoration:underline; text
 main :is(.section,.sec,.wrap) :is(p,li):not(.hero-credit) > a:not([class]):not(:has(svg)) { color:#006d37; }
 main .hero.has-photo .breadcrumb a:not([class]) { color:#8df0b6; text-decoration:none; }
 main .hero.has-photo .eyebrow { color:#7cf0ab; }
-.hero-photo-overlay { background:linear-gradient(180deg,rgba(7,34,26,.66) 0%,rgba(7,34,26,.88) 100%) !important; }
+.hero-photo-overlay { background:linear-gradient(180deg,rgba(6,50,76,.66) 0%,rgba(6,50,76,.88) 100%) !important; }
 
 /* Bouton devis fixe sur téléphone, piloté par le script du pied de page. */
 .site-footer .sf-devis-bar { display:none; }
 @media(max-width:768px) {
   .site-footer .sf-devis-bar {
     position:fixed; left:0; right:0; bottom:0; z-index:90; display:block; padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-    background:rgba(255,253,249,.96); box-shadow:0 -6px 24px rgba(7,34,26,.14); text-decoration:none;
+    background:rgba(255,255,255,.96); box-shadow:0 -6px 24px rgba(6,50,76,.14); text-decoration:none;
     visibility:hidden; transform:translateY(100%); transition:transform .3s ease,visibility .3s;
   }
   body.devis-bar-on .site-footer .sf-devis-bar { visibility:visible; transform:none; }
@@ -144,17 +144,37 @@ main .hero.has-photo .eyebrow { color:#7cf0ab; }
 @media print { .site-footer .sf-devis-bar { display:none; } }
 
 /* Cartes photo des pages locales : texte blanc lisible sur la photo. */
-main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(5,24,18,.94) 0%,rgba(5,24,18,.74) 48%,rgba(5,24,18,.1) 88%); }
+main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(4,30,47,.94) 0%,rgba(4,30,47,.74) 48%,rgba(4,30,47,.1) 88%); }
 
-/* Boutons « Aimant lumineux » (site-buttons.js) : la lumière suit la souris, sous le texte. */
-.aimant { position:relative; isolation:isolate; }
-.aimant::before {
-  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s ease;
-  background:radial-gradient(circle 120px at var(--mx,50%) var(--my,50%),var(--lueur,rgba(46,204,113,.5)),rgba(92,184,253,.2) 45%,transparent 70%);
-}
-.aimant:is(:hover,:focus-visible)::before { opacity:1; }
-.aimant:is(.btn-emerald,.btn-cta-main) { --lueur:rgba(255,255,255,.6); }
-.aimant:is(.cta-pill,.btn-primary) { --lueur:rgba(46,204,113,.34); }
-.aimant .ic { transition:translate .3s cubic-bezier(.3,1.6,.5,1); }
-.aimant:is(:hover,:focus-visible) .ic { translate:5px 0; }
-@media(prefers-reduced-motion:reduce) { .aimant .ic { transition:none; } .aimant:is(:hover,:focus-visible) .ic { translate:none; } }
+/* Boutons « câble et vague » avec prise T2S (site-buttons.js). */
+.branche { position:relative; isolation:isolate; --vague:#06324c; }
+.branche:is(.btn-emerald,.btn-cta-main) { --vague:#a5f5c6; }
+.branche .onde { position:absolute; inset:0; z-index:-1; overflow:hidden; border-radius:inherit; pointer-events:none; }
+.branche .onde i { position:absolute; left:var(--mx,50%); top:var(--my,50%); width:calc(var(--rayon,200px)*2); height:calc(var(--rayon,200px)*2); margin:calc(var(--rayon,200px)*-1); border-radius:50%; background:var(--vague); transform:scale(0); transition:transform .5s cubic-bezier(.5,0,.4,1); }
+.branche.vague .onde i { transform:scale(1); transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+.branche.charge { box-shadow:0 0 0 3px rgba(95,227,154,.85),0 12px 30px -8px rgba(46,204,113,.5) !important; }
+@media(max-width:480px) { .branche:is(.btn-emerald,.btn-cta-main,.btn-solid,.btn-hero-primary) { padding-inline:16px; gap:8px; font-size:17px; } .branche:is(.btn-emerald,.btn-cta-main) { white-space:nowrap; } }
+.prise { width:32px; height:32px; flex:none; margin-block:-6px; }
+.prise-fond { fill:#021d2e; }
+.prise-bord { fill:none; stroke:#fff; stroke-width:2; }
+.prise-pin { fill:#6f94a8; transition:fill .18s; }
+.charge .prise-pin { fill:#5fe39a; }
+.prise-volet { fill:#3c7391; transition:transform .32s cubic-bezier(.4,0,.2,1); }
+.prise-volet + .prise-volet { fill:#33657f; }
+.ouvert .prise-volet { transform:translateX(-16px); }
+.ouvert .prise-volet + .prise-volet { transform:translateX(16px); }
+.fiche { position:absolute; opacity:0; pointer-events:none; overflow:hidden; }
+.fiche path { stroke-linecap:round; stroke-linejoin:round; }
+.fiche-cable,.fiche-courant { fill:none; stroke-width:5; }
+.fiche-cable { stroke:#3f86ad; }
+.fiche-courant { stroke:#5fe39a; stroke-width:3; opacity:0; transition:opacity .25s; }
+.charge .fiche-courant { opacity:1; }
+.fiche-courant.pulses { stroke-dasharray:12 16; animation:fiche-courant .7s linear infinite; }
+.fiche-courant.full { stroke-dasharray:70 14; animation:fiche-courant-long 1.1s linear infinite; }
+.branche:not(.charge) .fiche-courant { animation-play-state:paused; }
+@keyframes fiche-courant { to { stroke-dashoffset:28; } }
+@keyframes fiche-courant-long { to { stroke-dashoffset:84; } }
+.fiche-nez { fill:#8fb3c6; }
+.fiche-corps { fill:#fff; stroke:#06324c; stroke-width:2; }
+.fiche-bague { stroke:#2ecc71; stroke-width:3; }
+@media(prefers-reduced-motion:reduce) { .prise-volet { display:none; } .prise-pin { fill:#5fe39a; } }

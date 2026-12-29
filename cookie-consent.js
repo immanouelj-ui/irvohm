@@ -36,11 +36,11 @@
     style.id = 'irvohm-consent-style';
     style.textContent =
       '#irvohm-consent{position:fixed;left:16px;bottom:16px;z-index:89;display:flex;align-items:center;gap:6px 14px;' +
-      'background:#fffdf9;border:1px solid #ddd3c1;border-radius:12px;box-shadow:0 6px 20px rgba(7,34,26,.12);' +
+      'background:#ffffff;border:1px solid #c3dccf;border-radius:12px;box-shadow:0 6px 20px rgba(6,50,76,.12);' +
       'padding:6px 8px 6px 14px;font-family:Inter,Arial,sans-serif;opacity:0;transition:opacity .4s ease}' +
       '#irvohm-consent.irvohm-in{opacity:1}' +
-      '#irvohm-consent p{margin:0;font-size:13px;line-height:1.4;color:#4a463b}' +
-      '#irvohm-consent a{color:#4a463b;text-decoration:underline}' +
+      '#irvohm-consent p{margin:0;font-size:13px;line-height:1.4;color:#35505c}' +
+      '#irvohm-consent a{color:#35505c;text-decoration:underline}' +
       '#irvohm-consent-actions{display:flex;gap:4px;flex:none}' +
       /* Accepter et Refuser ont exactement la même présentation. */
       '#irvohm-consent button{font:600 13px/1.3 Inter,Arial,sans-serif;min-height:44px;padding:8px 10px;border:0;' +

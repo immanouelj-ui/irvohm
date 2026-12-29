@@ -24,6 +24,47 @@ function varyButtons(html, name) {
     .replace(/(class="btn-solid">)Demander un devis gratuit/g, '$1' + articleLabels[name.length % articleLabels.length]);
 }
 
+// Couleurs du site : bleu nuit pour les fonds sombres, vert pâle pour les fonds clairs.
+// Les pages locales gardent les anciennes valeurs dans leur source, remplacées ici.
+const colors = {
+  '#faf6ef': '#f4fbf7',
+  '#fffdf9': '#ffffff',
+  '#f2ebdf': '#dff3e6',
+  '#ede3d0': '#cfead9',
+  '#e6ddce': '#cfe5d8',
+  '#eee6d8': '#dcefe4',
+  '#e0d6c3': '#c3dfd0',
+  '#ddd3c1': '#c3dccf',
+  '#cfc5b2': '#a9c7b8',
+  '#ece4d5': '#d5eadf',
+  '#efe8db': '#e2f1e8',
+  '#f2f4f6': '#dff3e6',
+  '#1b1a16': '#0a2233',
+  '#4a463b': '#35505c',
+  '#8a8172': '#55707a',
+  '#756d5e': '#55707a',
+  '#5d584b': '#4a626b',
+  '#07221a': '#06324c',
+  '#0c2c22': '#0a4263',
+  '#0f3b2d': '#0b4a6e',
+  '#10251e': '#0a2a3d',
+  '#dfeee6': '#dcebf4',
+};
+const alphaColors = {
+  '7,34,26': '6,50,76',
+  '5,24,18': '4,30,47',
+  '223,238,230': '220,235,244',
+  '230,221,206': '195,223,208',
+  '250,246,239': '244,251,247',
+  '255,253,249': '255,255,255',
+  '11,31,22': '6,40,60',
+};
+function recolor(html) {
+  return html
+    .replace(/#[0-9a-f]{6}\b/gi, hex => colors[hex.toLowerCase()] || hex)
+    .replace(/rgba\((\d+), ?(\d+), ?(\d+)/g, (all, r, g, b) => { const to = alphaColors[`${r},${g},${b}`]; return to ? 'rgba(' + to : all; });
+}
+
 // Pages locales : même haut de page que l'accueil (formulaire, câble animé, preuves, étapes).
 const formCard = fs.readFileSync(path.join(root, 'components/devis-card.html'), 'utf8').trim();
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -86,7 +127,7 @@ function syncDirectory(directory) {
     if (!output.includes('href="/site-chrome.css"')) {
       output = output.replace('</head>', stylesheet + '</head>');
     }
-    output = varyButtons(upgradeLocalPage(addFaqLink(output), entry.name), entry.name);
+    output = recolor(varyButtons(upgradeLocalPage(addFaqLink(output), entry.name), entry.name));
     if (output !== source) fs.writeFileSync(filename, output);
     count += 1;
   }

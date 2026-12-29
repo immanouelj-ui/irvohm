@@ -1,16 +1,8 @@
 /* IRV'OHM — animations des pages locales, sans GSAP pour rester légères sur téléphone :
-   câble, chiffres et étapes qui s'allument au défilement. Sans JavaScript, tout est déjà visible. */
+   chiffres et étapes qui s'allument au défilement. Sans JavaScript, tout est déjà visible. */
 (function () {
   'use strict';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-
-  document.querySelectorAll('.home-cable .cable-live').forEach(function (path) {
-    if (!path.animate) return;
-    var length = path.getTotalLength();
-    path.style.opacity = .95;
-    path.style.strokeDasharray = '90 ' + length;
-    path.animate([{ strokeDashoffset: 90 }, { strokeDashoffset: -length, offset: .88 }, { strokeDashoffset: -length }], { duration: 4800, iterations: Infinity });
-  });
 
   var counters = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
