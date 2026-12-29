@@ -61,7 +61,6 @@ for row,postal in zip(rows,cp):
  faq+='</div></section>\n\n'
  s=re.sub(r'  <!-- FAQ LOCALE \(SEO\) -->[\s\S]*?(?=  <!-- CTA -->)',lambda m:'  <!-- FAQ LOCALE (SEO) -->\n'+faq,s,count=1)
  # Preserve structure but remove inherited unconditional commercial claims on new pages.
- s=s.replace('généralement sous 15 jours après validation du devis','à une date convenue après validation technique')
  s=s.replace("Vous recevez l'attestation de conformité nécessaire pour débloquer la prime ADVENIR et la TVA réduite à 5,5&nbsp;%.","Les documents remis et les conditions d’aide sont précisés selon le projet. Aucun financement n’est automatique.")
  # Keep all pre-existing footer destinations, including Nanterre itself.
  s=re.sub(r'<footer\b[\s\S]*?</footer>',lambda m:re.search(r'<footer\b[\s\S]*?</footer>',template)[0],s,count=1)
