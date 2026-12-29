@@ -20,6 +20,8 @@ La révision retire les chiffres et témoignages non documentés, les promesses 
 
 Le devis est l’action principale. `/devis.html?projet=domicile`, `copropriete` ou `entreprise` ouvre le formulaire avec ce choix déjà fait. Sur téléphone, le pied de page partagé affiche un bouton devis fixe quand le premier bouton de la page sort de l’écran. `sync_footers.cjs` ajoute aussi la FAQ aux menus des pages locales au déploiement.
 
+Les boutons de devis suivent la souris (`site-buttons.js`, sans dépendance, chargé par le pied de page partagé ; styles `.aimant` dans `site-chrome.css`). L’effet est coupé sur écran tactile et avec « réduire les animations ».
+
 ## Responsive et utilisation du devis
 
 Les six pages principales utilisent `site-ux.js` et les règles `.ui-main` de `site-chrome.css` : accès direct au contenu au clavier, gestion de fermeture du menu, états accessibles des FAQ, focus visible et prise en compte des animations réduites. Sur mobile, les choix du devis et les coordonnées passent en une colonne, les champs restent à 16 px et les contrôles principaux ont une hauteur minimale de 44 px.
