@@ -183,3 +183,10 @@ main .hero.hero-form:not(:has(.hero-credit)) { padding-bottom:120px; }
   .place { flex:0 0 78%; scroll-snap-align:start; }
 }
 @media (prefers-reduced-motion:reduce) { .place img { transition:none; } }
+
+/* Villes de chantiers */
+.city-done { margin:34px 0 28px; }
+.city-done h3 { font-family:var(--display); font-weight:600; font-size:18px; line-height:1.35; color:#06324c; }
+.city-done ul { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 0; padding:0; list-style:none; }
+.city-done a { display:flex; align-items:center; min-height:44px; padding:0 18px; border-radius:22px; background:#fff; border:1px solid #b9dcc8; color:#06324c; font-size:15px; font-weight:600; text-decoration:none; }
+.city-done a:hover, .city-done a:focus-visible { border-color:#06324c; }
