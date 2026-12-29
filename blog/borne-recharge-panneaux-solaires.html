@@ -51,7 +51,7 @@
   "description":"Principe de l'autoconsommation, recharge solaire pilotée, intérêt et limites du couplage entre une borne de recharge et des panneaux photovoltaïques.",
   "image":"https://www.irvohm.fr/borne-recharge.webp",
   "datePublished":"2026-07-09",
-  "dateModified":"2026-11-01",
+  "dateModified":"2026-12-29",
   "author":{"@type":"Organization","name":"IRV'OHM","url":"https://irvohm.fr"},
   "publisher":{"@type":"Organization","name":"IRV'OHM","logo":{"@type":"ImageObject","url":"https://www.irvohm.fr/favicon.png"}},
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.irvohm.fr/blog/borne-recharge-panneaux-solaires.html"}
@@ -151,6 +151,10 @@
   .foot-copy { border-top:1px solid rgba(187,203,187,0.35); margin-top:36px; padding-top:20px; max-width:var(--maxw,1240px); margin-inline:auto; padding-inline:20px; }
   @media (min-width:768px){ .foot-copy { padding-inline:48px; } }
   .foot-copy p { font-size:13px; color:rgba(61,74,62,0.65); text-align:center; }
+  table { width:100%; border-collapse:collapse; margin:20px 0; font-size:15px; }
+  th { background:var(--surface-2); text-align:left; padding:11px; border-bottom:2px solid var(--line); }
+  td { padding:11px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+  @media (max-width:480px){ th, td { padding:8px 6px; font-size:14px; } }
 </style>
 <link rel="stylesheet" href="/site-chrome.css"/>
 </head>
@@ -187,7 +191,7 @@
 
     <article>
       <h1>Borne de recharge solaire : recharger avec des panneaux photovoltaïques</h1>
-      <p class="meta">Publié le 9 juillet 2026 · par IRV'OHM · 7 min de lecture</p>
+      <p class="meta">Publié le 9 juillet 2026 · mis à jour le 29 décembre 2026 · par IRV'OHM · 7 min de lecture</p>
 
       <p class="lead">Rouler à l'électricité produite par son propre toit séduit de plus en plus de foyers équipés en photovoltaïque. Coupler une <strong>borne de recharge</strong> à des <strong>panneaux solaires</strong> — ce qu'on appelle une borne de recharge photovoltaïque — est tout à fait possible. Voici comment recharger votre voiture électrique avec des panneaux solaires, combien de panneaux prévoir et à quel prix.</p>
 
@@ -221,11 +225,16 @@
       </ul>
 
       <h2>Combien de panneaux solaires pour recharger une voiture électrique ?</h2>
-      <p>En ordre de grandeur, il faut environ <strong>6 à 8 panneaux solaires</strong> (soit à peu près 3 kWc) pour couvrir une bonne part des besoins de recharge d'une voiture électrique roulant au quotidien. Le dimensionnement exact dépend de votre kilométrage, de l'ensoleillement de votre région et de la part de recharge que vous souhaitez couvrir en solaire.</p>
-      <p>Une installation de 3 kWc produit en moyenne 3 000 à 3 500 kWh par an — de quoi parcourir plusieurs milliers de kilomètres en électrique quasi gratuitement, en plus d'alimenter le logement.</p>
-
+      <p>Comptez <strong>6 à 8 panneaux, soit environ 3 kWc, pour 15 000 km par an</strong>. Voici l'équivalent selon votre kilométrage :</p>
+      <table>
+        <thead><tr><th>Distance par an</th><th>Énergie à fournir</th><th>Puissance solaire</th><th>Nombre de panneaux</th></tr></thead>
+        <tbody><tr><td>5 000 km</td><td>1 000 kWh</td><td>1 kWc</td><td>2 à 3</td></tr><tr><td>10 000 km</td><td>2 000 kWh</td><td>2 kWc</td><td>4 à 5</td></tr><tr><td>15 000 km</td><td>3 000 kWh</td><td>3 kWc</td><td>6 à 8</td></tr><tr><td>20 000 km</td><td>4 000 kWh</td><td>4 kWc</td><td>8 à 10</td></tr></tbody>
+      </table>
+      <div class="note"><p><strong>Hypothèses :</strong> 18 kWh aux 100 km, environ 10 % de pertes de charge, 1 000 kWh produits par kWc et par an, panneaux de 400 à 500 Wc. C'est une équivalence sur l'année : elle ne signifie pas que toute la recharge sera solaire. Le logement consomme aussi, et la voiture doit être branchée quand le soleil brille.</p></div>
+      <h3>Pourquoi un petit surplus ne suffit pas toujours</h3>
+      <p>Une voiture ne démarre sa charge qu'à partir d'environ 6 ampères, soit <strong>1,4 kW en monophasé</strong> et <strong>4,1 kW en triphasé</strong>. Avec 3 kWc de panneaux, une borne en monophasé, ou capable de passer du triphasé au monophasé, profitera donc bien plus souvent du surplus.</p>
       <h2>Prix d'une borne de recharge solaire</h2>
-      <p>Le prix d'une <strong>borne de recharge photovoltaïque</strong> dépend de la borne (une borne pilotable compatible solaire coûte un peu plus qu'une borne classique) et de l'éventuel dispositif de mesure à ajouter sur l'installation. Le surcoût par rapport à une borne standard reste modéré, et il est largement rentabilisé par l'énergie solaire autoconsommée.</p>
+      <p>Le prix d'une <strong>borne de recharge photovoltaïque</strong> dépend de la borne (une borne pilotable compatible solaire coûte un peu plus qu'une borne classique) et de l'éventuel dispositif de mesure à ajouter sur l'installation. Le gain dépend surtout de vos horaires : une voiture présente en journée utilise davantage le surplus qu'une voiture absente du matin au soir.</p>
 
       <h2>Faut-il déjà avoir des panneaux ?</h2>
       <p>Idéalement oui, mais l'installation d'une borne compatible peut aussi s'anticiper si un projet photovoltaïque est prévu. L'important est de choisir dès le départ une borne évolutive et bien dimensionnée — voir notre guide <a href="borne-7kw-ou-22kw-quelle-puissance-choisir.html">7 kW ou 22 kW</a>.</p>
