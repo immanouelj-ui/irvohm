@@ -160,3 +160,16 @@ main .hero.has-photo .eyebrow { color:#7cf0ab; }
 
 /* Cartes photo des pages locales : texte blanc lisible sur la photo. */
 main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(5,24,18,.94) 0%,rgba(5,24,18,.74) 48%,rgba(5,24,18,.1) 88%); }
+
+/* Boutons « Aimant lumineux » (site-buttons.js) : la lumière suit la souris, sous le texte. */
+.aimant { position:relative; isolation:isolate; }
+.aimant::before {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s ease;
+  background:radial-gradient(circle 120px at var(--mx,50%) var(--my,50%),var(--lueur,rgba(46,204,113,.5)),rgba(92,184,253,.2) 45%,transparent 70%);
+}
+.aimant:is(:hover,:focus-visible)::before { opacity:1; }
+.aimant:is(.btn-emerald,.btn-cta-main) { --lueur:rgba(255,255,255,.6); }
+.aimant:is(.cta-pill,.btn-primary) { --lueur:rgba(46,204,113,.34); }
+.aimant .ic { transition:translate .3s cubic-bezier(.3,1.6,.5,1); }
+.aimant:is(:hover,:focus-visible) .ic { translate:5px 0; }
+@media(prefers-reduced-motion:reduce) { .aimant .ic { transition:none; } .aimant:is(:hover,:focus-visible) .ic { translate:none; } }

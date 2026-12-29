@@ -39,4 +39,5 @@ var show=function(on){document.body.classList.toggle('devis-bar-on',on)};
 if(!first||!('IntersectionObserver' in window))return show(true);
 new IntersectionObserver(function(e){show(!e[0].isIntersecting)}).observe(first)})();
 </script>
+<script src="/site-buttons.js" defer></script>
 </footer>
