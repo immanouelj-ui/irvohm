@@ -333,6 +333,8 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 (function(r){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('js-motion');setTimeout(function(){if(!window.__irvMotion)r.classList.remove('js-motion')},3000)})(document.documentElement);
 </script>
 <link rel="stylesheet" href="/site-design.css"/>
+<link rel="stylesheet" href="/devis-funnel.css"/>
+<script src="/devis-funnel.js" defer></script>
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/site-motion.js" defer></script>
@@ -365,7 +367,7 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <a href="/" class="logo">IRV'<span class="om">Ω</span>HM</a>
 <nav class="site-main-nav" aria-label="Navigation principale"><a href="/" aria-current="page">Accueil</a><a href="/particulier.html">Particuliers</a><a href="/entreprise.html">Entreprises</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a><a href="/devis.html">Devis</a></nav>
 <div style="display:flex;align-items:center;gap:12px;">
-<a href="/devis.html" class="btn-primary gradient-brand">Devis Gratuit</a>
+<a href="#mon-projet" class="btn-primary gradient-brand">Étude gratuite</a>
 <details class="site-mobile-nav"><summary>Menu</summary><nav aria-label="Navigation mobile"><a href="/" aria-current="page">Accueil</a><a href="/particulier.html">Particuliers</a><a href="/entreprise.html">Entreprises</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a><a href="/devis.html">Devis</a><a href="tel:+33651078828">06 51 07 88 28</a></nav></details>
 </div>
 </div>
@@ -383,19 +385,17 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <h1 class="load l2">Installateur de borne de recharge électrique <span class="text-gradient-brand">pour véhicules électriques</span></h1>
 <p class="hero-desc load l3">Rechargez l'avenir, simplement chez vous. IRV'OHM, installateur de bornes de recharge pour véhicules électriques, accompagne les particuliers et les entreprises, de l'étude à la mise en service.</p>
 <div class="hero-actions load l4">
-<a href="/devis.html" class="btn-hero btn-hero-primary gradient-brand">Demander mon devis gratuit <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a href="#etapes" class="text-cta">Comment ça se passe</a>
 </div>
 </div>
-<div class="quote-card">
-<p class="quote-card-title">Où souhaitez-vous installer votre borne ?</p>
-<p class="quote-card-sub">Choisissez pour commencer votre devis.</p>
-<div class="quote-options">
-<a class="quote-option" href="/devis.html?projet=domicile"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span><strong>Maison</strong><small>Garage, façade ou allée</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-<a class="quote-option" href="/devis.html?projet=copropriete"><svg class="ic" aria-hidden="true"><use href="#i-apt"/></svg><span><strong>Copropriété</strong><small>Place de parking en immeuble</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-<a class="quote-option" href="/devis.html?projet=entreprise"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><span><strong>Entreprise</strong><small>Parking, salariés ou flotte</small></span><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-</div>
-<p class="quote-card-note">Gratuit et sans engagement</p>
+<div class="fz" id="mon-projet" data-devis-funnel>
+<div class="fz-head"><p class="fz-phase">Gratuit, sans engagement</p><div class="fz-track" aria-hidden="true"><span style="width:0"></span></div></div>
+<div class="fz-body"><h2 class="fz-title">Où installer votre borne ?</h2>
+<div class="fz-opts fz-tiles">
+<a class="fz-opt" href="/devis.html?projet=domicile" data-projet="domicile"><svg class="fz-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Maison</span></a>
+<a class="fz-opt" href="/devis.html?projet=copropriete" data-projet="copropriete"><svg class="fz-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-2.5h4V21"/></svg><span>Copropriété</span></a>
+<a class="fz-opt" href="/devis.html?projet=entreprise" data-projet="entreprise"><svg class="fz-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><span>Entreprise</span></a>
+</div></div>
 </div>
 </div>
 </section>
@@ -422,7 +422,7 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <span class="service-tag">Recharge à domicile</span>
 <h3>Maison et copropriété</h3>
 <p>Maison individuelle ou place de parking en copropriété : choisissez une borne adaptée à votre véhicule. Étude, matériel, pose et mise en service sont précisés dans votre devis.</p>
-<div class="service-actions"><a href="/devis.html?projet=domicile" class="service-quote">Demander un devis</a><a href="/particulier.html" class="service-link service-link-x">Installer une borne à domicile <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+<div class="service-actions"><a href="#mon-projet" data-projet="domicile" class="service-quote">Équiper mon logement</a><a href="/particulier.html" class="service-link service-link-x">Installer une borne à domicile <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
 </div>
 </div>
 <div class="service-card">
@@ -432,7 +432,7 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <span class="service-tag">Tertiaire &amp; Flottes</span>
 <h3>Pour les Entreprises</h3>
 <p>Valorisez vos parkings, proposez un service à vos clients et électrifiez votre flotte de véhicules.</p>
-<div class="service-actions"><a href="/devis.html?projet=entreprise" class="service-quote">Demander un devis</a><a href="/entreprise.html" class="service-link service-link-x">Équiper mon parking professionnel <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
+<div class="service-actions"><a href="#mon-projet" data-projet="entreprise" class="service-quote">Étudier mon parking</a><a href="/entreprise.html" class="service-link service-link-x">Équiper mon parking professionnel <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a></div>
 </div>
 </div>
 </div>
@@ -449,7 +449,7 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <li class="charge-step is-on"><span class="charge-dot"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Pose qualifiée</h3><p>Un professionnel qualifié IRVE installe la borne et ses protections électriques.</p></li>
 <li class="charge-step is-on"><span class="charge-dot"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>Mise en service</h3><p>La borne est testée, et vous recevez les conseils pour bien l’utiliser.</p></li>
 </ol>
-<p class="steps-cta"><a href="/devis.html" class="btn-hero btn-hero-primary gradient-brand">Commencer ma demande <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+<p class="steps-cta"><a href="#mon-projet" class="btn-hero btn-hero-primary gradient-brand">Lancer mon projet <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 </div>
 </section>
 
@@ -535,7 +535,7 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <h2 id="cta-title">Prêt à passer à l'électrique ?</h2>
 <p>Nos techniciens experts vous accompagnent de l'étude de faisabilité jusqu'à la mise en service de votre borne de recharge.</p>
 <div class="cta-actions">
-<a href="/devis.html" class="btn-cta-main">Mon devis personnalisé <svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a>
+<a href="#mon-projet" class="btn-cta-main">Parler de mon projet <svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a>
 <a href="tel:+33651078828" class="btn-cta-tel"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 06 51 07 88 28</a>
 </div>
 </div>

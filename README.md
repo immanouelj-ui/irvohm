@@ -18,15 +18,17 @@ La révision retire les chiffres et témoignages non documentés, les promesses 
 
 `site-design.css` met en forme l’accueil, Particuliers et Entreprises. `site-motion.js` anime ces trois pages avec GSAP 3.12.5, hébergé dans `vendor/`. Sans JavaScript, sans GSAP ou avec « réduire les animations », tout le contenu reste visible.
 
-Le devis est l’action principale. `/devis.html?projet=domicile`, `copropriete` ou `entreprise` ouvre le formulaire avec ce choix déjà fait. Sur téléphone, le pied de page partagé affiche un bouton devis fixe quand le premier bouton de la page sort de l’écran. `sync_footers.cjs` ajoute aussi la FAQ aux menus des pages locales au déploiement.
+Le formulaire de demande est l’action principale. Il est présent en entier sur l’accueil, sur `/devis.html` et sur les pages locales : `devis-funnel.js` (questions et envoi), `devis-funnel.css` et `components/devis-card.html` (première question, aussi utile sans JavaScript). `/devis.html?projet=domicile`, `copropriete` ou `entreprise` l’ouvre avec ce choix déjà fait ; `<a href="#mon-projet" data-projet="…">` fait de même dans une page qui le contient. Si `components/devis-card.html` change, reporter le changement dans `index.html` et `devis.html`.
+
+Au déploiement, `sync_footers.cjs` assemble les pages locales : pied de page, FAQ dans les menus, haut de page de l’accueil (formulaire, câble, preuves), étapes animées (`site-local.js`, sans GSAP) et noms de boutons variés. Leurs fichiers source gardent donc l’ancien haut de page. Pour les voir telles qu’en ligne, copier le dépôt ailleurs et y lancer `node sync_footers.cjs`.
 
 Les boutons de devis suivent la souris (`site-buttons.js`, sans dépendance, chargé par le pied de page partagé ; styles `.aimant` dans `site-chrome.css`). L’effet est coupé sur écran tactile et avec « réduire les animations ».
 
 ## Responsive et utilisation du devis
 
-Les six pages principales utilisent `site-ux.js` et les règles `.ui-main` de `site-chrome.css` : accès direct au contenu au clavier, gestion de fermeture du menu, états accessibles des FAQ, focus visible et prise en compte des animations réduites. Sur mobile, les choix du devis et les coordonnées passent en une colonne, les champs restent à 16 px et les contrôles principaux ont une hauteur minimale de 44 px.
+Les six pages principales utilisent `site-ux.js` et les règles `.ui-main` de `site-chrome.css` : accès direct au contenu au clavier, gestion de fermeture du menu, états accessibles des FAQ, focus visible et prise en compte des animations réduites. Sur mobile, les champs restent à 16 px et les contrôles principaux ont une hauteur minimale de 44 px.
 
-Le devis avance et s’envoie uniquement avec les boutons Continuer / Envoyer. Un clic sur Continuer avant la fin indique ce qui manque. Les choix et le consentement utilisent des boutons natifs, les champs disposent de libellés associés et d’autocomplétion. Une erreur d’envoi conserve les réponses et affiche un message permettant de réessayer. `node test_site_ux.cjs` vérifie les contrôles natifs, les libellés, l’absence d’envoi automatique, le traitement d’échec et la nouvelle tentative avec réseau simulé. Compléter avec `node test_devis_entreprise.cjs` et `python check_site_revision.py`.
+Le formulaire pose une question par écran. Choisir une réponse, ou finir de remplir l’adresse, passe à la suite. L’envoi final demande toujours un clic et l’accord du visiteur. Une erreur d’envoi conserve les réponses. `node test_devis_entreprise.cjs` vérifie les parcours et le contenu envoyé au CRM ; `node test_site_ux.cjs` (avec Playwright) remplit le formulaire dans un navigateur, réseau simulé.
 
 ## Structure du projet
 

@@ -1,7 +1,7 @@
 <footer class="site-footer">
 <div class="sf-wrap">
 <div class="sf-grid">
-<div><a class="sf-brand" href="/">IRV’OHM</a><p>Installation de bornes de recharge pour particuliers, copropriétés et entreprises.</p><a class="sf-cta" href="/devis.html">Demander un devis</a></div>
+<div><a class="sf-brand" href="/">IRV’OHM</a><p>Installation de bornes de recharge pour particuliers, copropriétés et entreprises.</p><a class="sf-cta" href="/devis.html">Démarrer mon projet</a></div>
 <div><h2>Nos solutions</h2><nav aria-label="Solutions de recharge"><a href="/particulier.html">Maison et copropriété</a><a href="/entreprise.html">Entreprises et parkings</a><a href="/devis.html">Demander un devis</a></nav></div>
 <div><h2>Informations utiles</h2><nav aria-label="Informations utiles"><a href="/blog/">Guides et conseils</a><a href="/faq.html">Questions fréquentes</a><a href="/mentions-legales.html">Mentions légales</a><a href="/politique-confidentialite.html">Confidentialité</a></nav></div>
 <div><h2>Contact</h2><address><a href="tel:+33651078828">06 51 07 88 28</a><a href="mailto:contact@irvohm.fr">contact@irvohm.fr</a><span>95200 Sarcelles, France</span><span>Lun – Ven : 09h – 18h</span></address></div>
@@ -31,13 +31,15 @@
 
 </section>
 <div class="sf-bottom"><p>© 2026 IRV’OHM. Tous droits réservés.</p><a href="/sitemap.xml">Plan du site</a></div>
-</div><a class="sf-devis-bar" href="/devis.html"><span>Demander mon devis gratuit</span></a>
+</div><a class="sf-devis-bar" href="/devis.html"><span>Démarrer mon projet</span></a>
 <script>
-/* La barre devis apparaît quand le premier bouton devis de la page n'est plus à l'écran. */
-(function(){var first=document.querySelector('main a[href*="devis.html"]');if(document.getElementById('funnel-footer'))return;
+/* Téléphone : la barre apparaît quand le formulaire (ou le premier bouton) n'est plus à l'écran.
+   Si la page contient le formulaire, elle y ramène au lieu de changer de page. */
+(function(){var form=document.getElementById('mon-projet'),first=form||document.querySelector('main a[href*="devis.html"]');
+if(form)document.querySelector('.sf-devis-bar').href='#mon-projet';
 var show=function(on){document.body.classList.toggle('devis-bar-on',on)};
-if(!first||!('IntersectionObserver' in window))return show(true);
-new IntersectionObserver(function(e){show(!e[0].isIntersecting)}).observe(first)})();
+if(!first||!('IntersectionObserver' in window))return show(!form);
+new IntersectionObserver(function(e){show(!e[e.length-1].isIntersecting)}).observe(first)})();
 </script>
 <script src="/site-buttons.js" defer></script>
 </footer>

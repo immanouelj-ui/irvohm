@@ -12,7 +12,6 @@
 .home-hero h1 { font-family:var(--display); font-weight:700; font-size:clamp(30px,3.9vw,54px); line-height:1.1; letter-spacing:-.025em; margin-top:18px; text-wrap:balance; }
 .home-hero .hero-desc { font-size:18px; line-height:1.65; color:rgba(255,255,255,.88); max-width:54ch; margin-top:22px; }
 .home-hero .hero-actions { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:32px; }
-.home-hero .btn-hero { white-space:nowrap; font-size:20px; min-height:58px; }
 .text-cta { display:inline-flex; align-items:center; min-height:44px; font-weight:600; color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); text-underline-offset:6px; transition:text-decoration-color .2s; }
 .text-cta:hover { text-decoration-color:#2ecc71; }
 
@@ -21,19 +20,6 @@
 .home-cable .cable-base { stroke:rgba(255,255,255,.13); stroke-width:3; }
 .home-cable .cable-live { stroke:#2ecc71; stroke-width:3; opacity:0; }
 .js-motion .home-cable .cable-live { opacity:.95; }
-
-.quote-card { background:#fffdf9; color:#1b1a16; border-radius:24px; padding:30px; box-shadow:0 30px 80px rgba(0,0,0,.38); }
-.quote-card-title { font-family:var(--display); font-weight:700; font-size:24px; line-height:1.25; letter-spacing:-.015em; }
-.quote-card-sub { color:#4a463b; margin-top:8px; font-size:16px; }
-.quote-options { display:grid; gap:12px; margin-top:22px; }
-.quote-option { display:flex; align-items:center; gap:16px; min-height:72px; padding:12px 18px; border:1.5px solid #e6ddce; border-radius:16px; background:#fff; transition:border-color .2s,box-shadow .2s,transform .2s; }
-.quote-option .ic { font-size:26px; color:#006d37; }
-.quote-option strong { display:block; font-weight:600; font-size:17px; }
-.quote-option small { display:block; font-size:14px; color:#5d584b; }
-.quote-option .go { margin-left:auto; font-size:20px; transition:transform .2s; }
-.quote-option:hover { border-color:#006d37; box-shadow:0 10px 26px rgba(0,109,55,.14); transform:translateY(-2px); }
-.quote-option:hover .go { transform:translateX(4px); }
-.quote-card-note { margin-top:18px; font-size:14px; color:#4a463b; text-align:center; }
 
 /* Preuves : bande qui chevauche le haut de page */
 .proof-band { position:relative; z-index:2; margin-top:-76px; }
@@ -133,9 +119,6 @@
   .home-hero { padding-top:30px; }
   .ui-main .home-hero h1 { font-size:30px; margin-top:14px; }
   .home-hero .hero-desc { font-size:16px; line-height:1.55; }
-  .home-hero .btn-hero { width:100%; }
-  .quote-card { padding:22px 18px; }
-  .quote-card-title { font-size:21px; }
   .proof-list li { padding:20px 16px; }
   .proof-figure { font-size:25px; }
   .proof-text { font-size:14px; }
@@ -145,6 +128,32 @@
   .home-section .service-content h3 { font-size:25px; }
   .city-grid { grid-template-columns:1fr; gap:12px; }
   .city-grid .city-feat-card { padding:20px; }
+}
+
+/* ---------- Pages locales : haut de page avec le formulaire (assemblé par sync_footers.cjs) ---------- */
+main .hero.hero-form { isolation:isolate; padding-top:44px; padding-bottom:0; }
+.hero-form .hero-photo-overlay { z-index:-1; background:linear-gradient(100deg,rgba(5,24,18,.94) 0%,rgba(5,24,18,.84) 45%,rgba(5,24,18,.55) 100%) !important; }
+.hero-form .hero-omega { display:none; }
+.hero-form > .wrap { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:0 64px; align-items:center; }
+.hero-form > .wrap > nav { grid-column:1 / -1; }
+.hero-form h1 { font-size:clamp(30px,3.9vw,54px); line-height:1.1; text-wrap:balance; }
+main .hero-form .hero-credit { margin:36px auto 0; padding-bottom:100px; color:rgba(255,255,255,.8); }
+.hero-form + .proof-band + .section { padding-top:88px !important; }
+.section .charge-steps { max-width:none; }
+.section .charge-dot { font:700 20px/1 Montserrat,Arial,sans-serif; }
+@media (min-width:901px) { :is(.home-hero,.hero-form) .fz { min-height:372px; } main .hero-form .hero-credit { padding-inline:48px; } }
+@media (max-width:900px) {
+  main .hero.hero-form { padding-top:22px; }
+  .hero-form > .wrap { grid-template-columns:minmax(0,1fr); }
+  .hero-form .breadcrumb { margin-bottom:12px; }
+  .hero-form .fz { margin-top:20px; }
+  .home-hero-grid { gap:22px; }
+  .home-hero .hero-actions { display:none; }
+  .hero-form + .proof-band + .section { padding-top:60px !important; }
+}
+@media (max-width:560px) {
+  main .hero-form h1 { font-size:29px; margin-top:12px; }
+  main .hero-form .hero-desc { font-size:16px; line-height:1.5; margin-top:12px; }
 }
 @media (prefers-reduced-motion:reduce) { .home-cable .cable-live { display:none; } }
 

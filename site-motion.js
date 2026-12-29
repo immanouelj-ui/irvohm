@@ -48,12 +48,12 @@
       });
     });
 
-    // Carte devis de l'accueil : entrée, puis courant qui circule dans le câble.
-    var card = document.querySelector('.quote-card');
+    // Formulaire de l'accueil : entrée, puis courant qui circule dans le câble.
+    var card = document.querySelector('.home-hero .fz');
     if (card) {
       gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .from(card, { autoAlpha: 0, x: 48, duration: 0.9 }, 0.15)
-        .from(card.querySelectorAll('.quote-option'), { autoAlpha: 0, y: 18, duration: 0.5, stagger: 0.09, clearProps: 'all' }, 0.5);
+        .from(card, { autoAlpha: 0, x: 48, duration: 0.9, clearProps: 'all' }, 0.15)
+        .from(card.querySelectorAll('.fz-opt'), { autoAlpha: 0, y: 18, duration: 0.5, stagger: 0.09, clearProps: 'all' }, 0.5);
     }
     gsap.utils.toArray('.cable-live').forEach(function (path) {
       var length = path.getTotalLength();
