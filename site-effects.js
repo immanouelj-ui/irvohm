@@ -1,8 +1,56 @@
-/* IRV'OHM — effets communs à toutes les pages : barre de lecture, cartes qui suivent la souris,
+/* IRV'OHM — effets communs à toutes les pages : menu, barre de lecture, cartes qui suivent la souris,
    exemples d'installation en grand. Les styles sont à la fin de site-chrome.css. */
 (function () {
   'use strict';
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Menu : panneau plein écran sur téléphone, pastille qui suit la souris sur ordinateur.
+     Sans JavaScript, le panneau s'ouvre et se ferme quand même (élément <details>). */
+  (function () {
+    var root = document.documentElement, menu = document.querySelector('.mn-menu'), timer;
+    if (!menu) return;
+    var button = menu.querySelector('summary');
+    function finish() { clearTimeout(timer); menu.classList.remove('ferme'); menu.open = false; }
+    function close() {
+      if (!menu.open || menu.classList.contains('ferme')) return;
+      root.classList.remove('menu-ouvert');
+      if (calm.matches) { finish(); return; }
+      menu.classList.add('ferme');
+      timer = setTimeout(finish, 210);
+    }
+    button.addEventListener('click', function (e) {
+      if (!menu.open) return;
+      e.preventDefault();
+      if (menu.classList.contains('ferme')) { clearTimeout(timer); menu.classList.remove('ferme'); root.classList.add('menu-ouvert'); } else close();
+    });
+    menu.addEventListener('toggle', function () { root.classList.toggle('menu-ouvert', menu.open && !menu.classList.contains('ferme')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { close(); button.focus(); } });
+    menu.addEventListener('focusout', function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget)) close(); });
+    menu.addEventListener('click', function (e) {
+      var link = e.target.closest('a');
+      if (link && link.getAttribute('href').charAt(0) === '#') { root.classList.remove('menu-ouvert'); finish(); }
+    });
+    // Retour en arrière du navigateur : la page revient avec le menu fermé.
+    addEventListener('pageshow', function (e) { if (e.persisted) { root.classList.remove('menu-ouvert'); finish(); } });
+    matchMedia('(min-width: 1001px)').addEventListener('change', function (e) { if (e.matches) { root.classList.remove('menu-ouvert'); finish(); } });
+
+    var nav = document.querySelector('.mn-nav');
+    if (calm.matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var pill = document.createElement('span'), shown = false;
+    pill.className = 'mn-glisse';
+    nav.insertBefore(pill, nav.firstChild);
+    nav.addEventListener('pointerover', function (e) {
+      var link = e.target.closest('a');
+      if (!link) return;
+      if (link.hasAttribute('aria-current')) { pill.style.opacity = 0; shown = false; return; }
+      if (!shown) pill.style.transition = 'opacity .2s';
+      pill.style.width = link.offsetWidth + 'px';
+      pill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+      if (!shown) { void pill.offsetWidth; pill.style.transition = ''; }
+      pill.style.opacity = 1; shown = true;
+    });
+    nav.addEventListener('pointerleave', function () { pill.style.opacity = 0; shown = false; });
+  })();
 
   /* Barre de lecture en haut de page. */
   (function () {

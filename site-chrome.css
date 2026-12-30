@@ -217,9 +217,9 @@ main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(4,30,47,.94
   .fz .fz-field input { transition:border-color .2s,box-shadow .2s; }
   .faq-q svg, summary { transition:color .2s; }
   @supports selector(::details-content) {
-    details:not(.site-mobile-nav) { interpolate-size:allow-keywords; }
-    details:not(.site-mobile-nav)::details-content { height:0; overflow:clip; transition:height .32s cubic-bezier(.16,1,.3,1),content-visibility .32s allow-discrete; }
-    details[open]:not(.site-mobile-nav)::details-content { height:auto; }
+    details:not(.site-mobile-nav,.mn-menu) { interpolate-size:allow-keywords; }
+    details:not(.site-mobile-nav,.mn-menu)::details-content { height:0; overflow:clip; transition:height .32s cubic-bezier(.16,1,.3,1),content-visibility .32s allow-discrete; }
+    details[open]:not(.site-mobile-nav,.mn-menu)::details-content { height:auto; }
   }
   @media (hover:hover) {
     .place:hover .place-open::after { scale:1.14; }
@@ -256,3 +256,59 @@ main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(4,30,47,.94
 @keyframes profondeur { from { translate:0 -5%; scale:1.12; } to { translate:0 5%; scale:1.12; } }
 @keyframes haut-recule { to { translate:0 14%; } }
 @media print { .barre-lecture { display:none; } }
+
+/* ---------- Menu commun à toutes les pages (components/header.html, site-effects.js) ---------- */
+.header, .header.scrolled { box-shadow:none; }
+.header { position:sticky; top:0; z-index:50; background:rgba(244,251,247,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid #d5eadf; }
+.mn-row { box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:20px; max-width:1240px; height:78px; margin:0 auto; padding:0 44px; }
+.mn-row * { box-sizing:border-box; }
+.header a { text-decoration:none; }
+.mn-logo { display:flex; align-items:center; min-height:44px; font:700 25px/1 Montserrat,Arial,sans-serif; letter-spacing:-.02em; color:#06324c; }
+.mn-logo span { color:#12a150; }
+.mn-nav { position:relative; display:flex; gap:2px; padding:5px; border-radius:999px; background:#e3f3ea; }
+.mn-nav a { position:relative; display:flex; align-items:center; min-height:40px; padding:0 18px; border-radius:999px; color:#0a2233; font:600 15px/1 Inter,Arial,sans-serif; }
+.mn-nav a[aria-current] { background:#06324c; color:#fff; }
+.mn-side { display:flex; align-items:center; gap:12px; }
+.mn-menu { display:none; }
+.mn-menu summary { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#06324c; cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent; }
+.mn-menu summary::-webkit-details-marker { display:none; }
+.mn-bars { position:relative; width:20px; height:12px; }
+.mn-bars i { position:absolute; left:0; top:1px; width:20px; height:2.5px; border-radius:2px; background:#fff; }
+.mn-bars i + i { top:8.5px; width:14px; }
+.mn-menu[open]:not(.ferme) .mn-bars i { top:4.75px; width:20px; rotate:45deg; }
+.mn-menu[open]:not(.ferme) .mn-bars i + i { rotate:-45deg; }
+.mn-panel { position:absolute; left:0; right:0; top:100%; height:calc(100vh - 100%); height:calc(100dvh - 100%); display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:12px 20px calc(24px + env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; background:#06324c; }
+.mn-panel nav { display:flex; flex-direction:column; }
+.mn-panel nav a { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px; padding:10px 4px; border-bottom:1px solid rgba(255,255,255,.14); color:#fff; }
+.mn-panel b { font:600 25px/1.2 Montserrat,Arial,sans-serif; letter-spacing:-.015em; }
+.mn-panel small { font:400 15px/1.3 Inter,Arial,sans-serif; color:#b9d6e4; text-align:right; }
+.mn-panel a[aria-current] b { color:#5fe39a; }
+.mn-foot { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.mn-devis { display:flex; align-items:center; justify-content:center; width:100%; min-height:56px; padding:10px 20px; border-radius:14px; background:#2ecc71; color:#00210c; font:600 18px/1.25 Montserrat,Arial,sans-serif; }
+.mn-tel { display:flex; align-items:center; min-height:48px; padding:0 16px; color:#fff; font:500 16px/1 Inter,Arial,sans-serif; }
+.header :is(a,summary):focus-visible { outline:3px solid #006397; outline-offset:3px; }
+.mn-panel a:focus-visible { outline-color:#5fe39a; outline-offset:-3px; }
+.menu-ouvert { overflow:hidden; }
+.menu-ouvert .header { z-index:100; }
+@media (hover:hover) {
+  .mn-nav a:not([aria-current]):hover { color:#006d37; background:#fff; }
+  .mn-menu summary:hover { background:#0b4a6e; }
+  .mn-devis:hover { background:#5fe39a; }
+}
+@media (max-width:1000px) { .mn-nav { display:none; } .mn-menu { display:block; } }
+@media (max-width:767px) { .mn-row { height:68px; padding:0 16px; } .mn-logo { font-size:23px; } }
+@media (max-height:640px) and (max-width:1000px) { .mn-panel nav a { min-height:54px; } .mn-panel b { font-size:21px; } }
+@media (prefers-reduced-motion:no-preference) {
+  .mn-nav a { transition:color .2s,background .2s; }
+  .mn-nav .mn-glisse { position:absolute; left:0; top:5px; height:40px; border-radius:999px; background:#fff; opacity:0; pointer-events:none; transition:transform .35s cubic-bezier(.16,1,.3,1),width .35s cubic-bezier(.16,1,.3,1),opacity .2s; }
+  .mn-nav:has(.mn-glisse) a:not([aria-current]):hover { background:none; }
+  .mn-bars i { transition:rotate .3s cubic-bezier(.16,1,.3,1),top .3s cubic-bezier(.16,1,.3,1),width .3s; }
+  .mn-menu[open] .mn-panel { animation:menu-ouvre .42s cubic-bezier(.16,1,.3,1); }
+  .mn-menu[open] .mn-panel :is(nav a,.mn-foot) { animation:menu-monte .45s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(60ms + var(--n,5)*45ms); }
+  .mn-panel nav a:nth-child(1) { --n:0; } .mn-panel nav a:nth-child(2) { --n:1; } .mn-panel nav a:nth-child(3) { --n:2; } .mn-panel nav a:nth-child(4) { --n:3; } .mn-panel nav a:nth-child(5) { --n:4; }
+  .mn-menu.ferme .mn-panel { animation:menu-ferme .22s ease-in both; }
+  .mn-panel nav a:active, .mn-devis:active { scale:.98; }
+}
+@keyframes menu-ouvre { from { clip-path:circle(0 at calc(100% - 40px) -34px); } to { clip-path:circle(150% at calc(100% - 40px) -34px); } }
+@keyframes menu-monte { from { opacity:0; transform:translateY(22px); } }
+@keyframes menu-ferme { to { clip-path:circle(0 at calc(100% - 40px) -34px); } }
