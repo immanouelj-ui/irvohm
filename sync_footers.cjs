@@ -1,4 +1,4 @@
-// Apply the shared footer before publishing the static HTML.
+// Apply the shared header and footer before publishing the static HTML.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -6,13 +6,22 @@ const root = __dirname;
 const template = fs.readFileSync(path.join(root, 'components/footer.html'), 'utf8').trim();
 const stylesheet = '<link rel="stylesheet" href="/site-chrome.css"/>\n';
 
-// Les menus des pages locales n'avaient pas la FAQ, présente dans celui des pages principales.
-function addFaqLink(html) {
-  return html.replace(/<nav class="(?:nav|mob-links)"[\s\S]*?<\/nav>/g, nav => {
-    if (nav.includes('faq.html')) return nav;
-    return nav.replace(/([ \t]*)<a [^>]*>Blog\b[\s\S]*?<\/a>/, (link, indent) =>
-      link + '\n' + indent + link.trim().replace(/^<a [^>]*>Blog/, '<a href="/faq.html">FAQ'));
-  });
+// Un seul menu pour toutes les pages (components/header.html). Le lien de la page en cours est marqué,
+// et les boutons de devis mènent au formulaire de la page quand elle en a un.
+const headerTemplate = fs.readFileSync(path.join(root, 'components/header.html'), 'utf8').trim();
+function syncHeader(html, file) {
+  const headers = html.match(/<header class="header"[\s\S]*?<\/header>/g);
+  if (!headers) return html;
+  if (headers.length !== 1) throw new Error(`En-tête invalide : ${file}`);
+  const here = file === 'index.html' ? '/' : file.startsWith('blog/') ? '/blog/' : '/' + file;
+  const current = file.startsWith('blog/') && file !== 'blog/index.html' ? 'true' : 'page';
+  let header = headerTemplate.replace(/(<nav [\s\S]*?<\/nav>)/g, nav => nav.replace(`<a href="${here}">`, `<a href="${here}" aria-current="${current}">`));
+  if (html.includes('id="mon-projet"')) header = header.replaceAll('href="/devis.html"', 'href="#mon-projet"');
+  // Ancien menu des pages locales : son panneau et son script ne servent plus.
+  return html
+    .replace(headers[0], () => header)
+    .replace(/<div class="mob-ov" id="mob-ov"[\s\S]*?class="mob-tel"[\s\S]*?<\/a>\s*<\/div>\s*<\/div>\s*/, '')
+    .replace(/\(function\(\)\{\s*var ov=document\.getElementById\('mob-ov'\);[\s\S]*?if\(e\.key==='Escape'\) shut\(\); \}\);\s*\}\)\(\);\s*/, '');
 }
 
 // Le mot « devis » revenait sur presque tous les boutons : chaque bouton dit maintenant ce qu'il fait.
@@ -187,7 +196,8 @@ function syncDirectory(directory) {
     if (!output.includes('href="/site-chrome.css"')) {
       output = output.replace('</head>', stylesheet + '</head>');
     }
-    output = recolor(varyButtons(upgradeLocalPage(addFaqLink(output), entry.name), entry.name));
+    output = varyButtons(upgradeLocalPage(output, entry.name), entry.name);
+    output = recolor(syncHeader(output, path.relative(root, filename).split(path.sep).join('/')));
     if (output !== source) fs.writeFileSync(filename, output);
     count += 1;
   }
@@ -195,4 +205,4 @@ function syncDirectory(directory) {
 }
 
 const synced = syncDirectory(root);
-console.log(`${synced} pieds de page synchronisés, ${localPages} pages locales avec le formulaire.`);
+console.log(`${synced} menus et pieds de page synchronisés, ${localPages} pages locales avec le formulaire.`);
