@@ -8,7 +8,8 @@
 .site-footer a { color:#3d4a3e; text-decoration:none; overflow-wrap:anywhere; }
 .site-footer a:hover { color:#006d37; text-decoration:underline; }
 .site-footer a:focus-visible,.site-footer summary:focus-visible { outline:3px solid #006397; outline-offset:4px; border-radius:3px; }
-.site-footer .sf-brand { font:700 25px/1.4 Montserrat,Arial,sans-serif; color:#006d37; }
+.site-footer .sf-brand { display:inline-block; }
+.site-footer .sf-brand img { display:block; width:240px; max-width:100%; height:auto; margin-bottom:8px; }
 .site-footer nav:not(.sf-cities):not(.sf-departments),.site-footer address { display:flex; flex-direction:column; align-items:flex-start; gap:10px; font-style:normal; }
 .site-footer .sf-cta { display:inline-block; margin-top:8px; padding:10px 16px; background:#006d37; color:#fff; border-radius:8px; }
 .site-footer .sf-zones { margin-top:36px; border-top:1px solid #bbcbbb; padding-top:28px; }
@@ -264,7 +265,7 @@ main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(4,30,47,.94
 .mn-row * { box-sizing:border-box; }
 .header a { text-decoration:none; }
 .mn-logo { display:flex; align-items:center; min-height:44px; font:700 25px/1 Montserrat,Arial,sans-serif; letter-spacing:-.02em; color:#06324c; }
-.mn-logo span { color:#12a150; }
+.mn-logo img { display:block; width:auto; height:44px; }
 .mn-nav { position:relative; display:flex; gap:2px; padding:5px; border-radius:999px; background:#e3f3ea; }
 .mn-nav a { position:relative; display:flex; align-items:center; min-height:40px; padding:0 18px; border-radius:999px; color:#0a2233; font:600 15px/1 Inter,Arial,sans-serif; }
 .mn-nav a[aria-current] { background:#06324c; color:#fff; }
@@ -296,7 +297,8 @@ main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(4,30,47,.94
   .mn-devis:hover { background:#5fe39a; }
 }
 @media (max-width:1000px) { .mn-nav { display:none; } .mn-menu { display:block; } }
-@media (max-width:767px) { .mn-row { height:68px; padding:0 16px; } .mn-logo { font-size:23px; } }
+@media (max-width:767px) { .mn-row { height:68px; padding:0 16px; } .mn-logo img { height:40px; } }
+@media (min-width:1001px) and (max-width:1180px) { .mn-logo img { height:34px; } }
 @media (max-height:640px) and (max-width:1000px) { .mn-panel nav a { min-height:54px; } .mn-panel b { font-size:21px; } }
 @media (prefers-reduced-motion:no-preference) {
   .mn-nav a { transition:color .2s,background .2s; }
