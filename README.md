@@ -28,7 +28,7 @@ Couleurs : bleu nuit `#06324c` pour les fonds sombres, vert pâle `#dff3e6` et `
 
 ## Fiche et avis Google
 
-L’accueil affiche la fiche Google (`#avis`) : bouton qui ouvre la fenêtre d’avis, lien vers la fiche, carte chargée au clic. `site-avis.js` y ajoute la note et les derniers avis fournis par `api/reviews.js`, mis en cache une journée. Il faut la variable Vercel `GOOGLE_PLACES_KEY`, d’un projet Google Cloud avec facturation active et « Places API » activée ; sinon la fiche s’affiche sans note ni avis. Ne pas ajouter `aggregateRating` aux données structurées : Google n’accepte pas les avis affichés par l’entreprise sur elle-même.
+L’accueil affiche la fiche Google (`#avis`) : bouton qui ouvre la fenêtre d’avis, lien vers la fiche, carte chargée au clic. `site-avis.js` y ajoute la note et les derniers avis fournis par `api/reviews.js`, mis en cache une journée. Il faut la variable Vercel `GOOGLE_PLACES_KEY`, d’un projet Google Cloud avec facturation active et « Places API (New) » activée ; en cas de refus, `/api/reviews` donne le code de Google (`reasons`) ; sinon la fiche s’affiche sans note ni avis. Ne pas ajouter `aggregateRating` aux données structurées : Google n’accepte pas les avis affichés par l’entreprise sur elle-même.
 
 ## Responsive et utilisation du devis
 
