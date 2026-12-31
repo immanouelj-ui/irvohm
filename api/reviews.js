@@ -1,5 +1,9 @@
 // Avis de la fiche Google d'IRV'OHM, lus par /site-avis.js.
-// Variable Vercel : GOOGLE_PLACES_KEY (projet Google Cloud avec facturation active et « Places API (New) »).
+// Projet Google Cloud « irvohm », avec facturation active et « Places API (New) ».
+
+// Provisoire, à la demande de Manu : cette clé est publique ici. Pour la remettre dans Vercel, créer une nouvelle clé,
+// l'enregistrer dans GOOGLE_PLACES_KEY et remplacer cette ligne par process.env.GOOGLE_PLACES_KEY || ''.
+const KEY = 'AIzaSyDQvFAD0zZi21paCt9tku7BHg0OTc77eQQ';
 
 const PLACE_ID = 'ChIJQ_okxWpr5kcREKBv2MHYCd4';
 
@@ -61,11 +65,10 @@ async function readLegacy(key) {
 }
 
 export default async function handler(req, res) {
-  const key = process.env.GOOGLE_PLACES_KEY || '';
   const reasons = {};
   for (const [name, read] of [['new', readNew], ['legacy', readLegacy]]) {
     try {
-      const data = await read(key);
+      const data = await read(KEY);
       if (!data.total) throw new Error('NO_REVIEWS');
       // Une lecture par jour suffit et reste dans le quota gratuit de Google.
       res.setHeader('Cache-Control', 'public, s-maxage=86400');
