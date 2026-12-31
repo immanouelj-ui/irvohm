@@ -242,6 +242,7 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
   "name": "IRV'OHM",
   "url": "https://www.irvohm.fr/",
   "image": "https://www.irvohm.fr/borne-recharge.webp",
+  "hasMap": "https://www.google.com/maps?cid=15999557478281879568",
   "telephone": "+33651078828",
   "email": "contact@irvohm.fr",
   "address": {
@@ -338,6 +339,7 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/site-motion.js" defer></script>
+<script src="/site-avis.js" defer></script>
 </head>
 <body class="ui-main">
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -499,6 +501,23 @@ footer { background:var(--surface-container); padding-block:48px; margin-top:80p
 <h3>Économie</h3>
 <p>Adaptez la recharge à vos usages et à votre puissance disponible. Les aides éventuelles sont vérifiées selon votre projet.</p>
 </div>
+</div>
+</section>
+
+<section class="home-section tint" id="avis" aria-labelledby="avis-title">
+<div class="max-w px-page">
+<div class="home-head reveal"><h2 id="avis-title">Vos avis sur Google</h2><p>Vous avez fait poser votre borne par IRV'OHM ? Racontez comment ça s'est passé : votre avis aide les prochains clients.</p></div>
+<div class="avis-grid">
+<div class="avis-card">
+<h3>IRV'OHM sur Google</h3>
+<p class="avis-note" hidden></p>
+<p>Le bouton ouvre directement la fenêtre d'avis de notre fiche. Il suffit d'un compte Google.</p>
+<div class="avis-actions"><a class="avis-write" href="https://search.google.com/local/writereview?placeid=ChIJQ_okxWpr5kcQoG_YwdgJ3g" target="_blank" rel="noopener noreferrer" aria-label="Laisser un avis sur Google (nouvel onglet)">Laisser un avis <svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a><a class="avis-see" href="https://www.google.com/maps?cid=15999557478281879568" target="_blank" rel="noopener noreferrer" aria-label="Voir notre fiche Google (nouvel onglet)">Voir notre fiche Google</a></div>
+</div>
+<div class="avis-map"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><p>La carte est fournie par Google, qui peut déposer des cookies.</p><button type="button" hidden>Afficher la carte</button></div>
+</div>
+<ul class="avis-list" hidden></ul>
+<p class="avis-source" hidden>Avis fournis par Google Maps, affichés sans tri, du plus récent au plus ancien (5 au maximum). IRV'OHM ne vérifie pas que leurs auteurs sont des clients.</p>
 </div>
 </section>
 
