@@ -9,7 +9,7 @@
 .site-footer a:hover { color:#006d37; text-decoration:underline; }
 .site-footer a:focus-visible,.site-footer summary:focus-visible { outline:3px solid #006397; outline-offset:4px; border-radius:3px; }
 .site-footer .sf-brand { display:inline-block; }
-.site-footer .sf-brand img { display:block; width:auto; height:48px; }
+.site-footer .sf-brand img { display:block; width:200px; height:auto; margin-bottom:8px; }
 .site-footer nav:not(.sf-cities):not(.sf-departments),.site-footer address { display:flex; flex-direction:column; align-items:flex-start; gap:10px; font-style:normal; }
 .site-footer .sf-cta { display:inline-block; margin-top:8px; padding:10px 16px; background:#006d37; color:#fff; border-radius:8px; }
 .site-footer .sf-zones { margin-top:36px; border-top:1px solid #bbcbbb; padding-top:28px; }
@@ -297,7 +297,8 @@ main .svc-ov1,main .svc-ov2 { background:linear-gradient(to top,rgba(4,30,47,.94
   .mn-devis:hover { background:#5fe39a; }
 }
 @media (max-width:1000px) { .mn-nav { display:none; } .mn-menu { display:block; } }
-@media (max-width:767px) { .mn-row { height:68px; padding:0 16px; } .mn-logo img { height:40px; } }
+@media (max-width:767px) { .mn-row { height:68px; padding:0 16px; } .mn-logo img { height:36px; } }
+@media (max-width:359px) { .mn-logo img { height:32px; } }
 @media (max-height:640px) and (max-width:1000px) { .mn-panel nav a { min-height:54px; } .mn-panel b { font-size:21px; } }
 @media (prefers-reduced-motion:no-preference) {
   .mn-nav a { transition:color .2s,background .2s; }
