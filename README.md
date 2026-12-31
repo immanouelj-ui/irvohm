@@ -26,6 +26,10 @@ Boutons « câble et vague » (`site-buttons.js`, sans dépendance, chargé par 
 
 Couleurs : bleu nuit `#06324c` pour les fonds sombres, vert pâle `#dff3e6` et `#f4fbf7` pour les fonds clairs. Les pages locales gardent les anciennes valeurs dans leur source ; `sync_footers.cjs` les remplace au déploiement.
 
+## Fiche et avis Google
+
+L’accueil affiche la fiche Google (`#avis`) : bouton qui ouvre la fenêtre d’avis, lien vers la fiche, carte chargée au clic. `site-avis.js` y ajoute la note et les derniers avis fournis par `api/reviews.js`, mis en cache une journée. Il faut la variable Vercel `GOOGLE_PLACES_KEY`, d’un projet Google Cloud avec facturation active et « Places API » activée ; sinon la fiche s’affiche sans note ni avis. Ne pas ajouter `aggregateRating` aux données structurées : Google n’accepte pas les avis affichés par l’entreprise sur elle-même.
+
 ## Responsive et utilisation du devis
 
 Les six pages principales utilisent `site-ux.js` et les règles `.ui-main` de `site-chrome.css` : accès direct au contenu au clavier, gestion de fermeture du menu, états accessibles des FAQ, focus visible et prise en compte des animations réduites. Sur mobile, les champs restent à 16 px et les contrôles principaux ont une hauteur minimale de 44 px.
