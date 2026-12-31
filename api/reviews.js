@@ -1,12 +1,13 @@
 // Avis de la fiche Google d'IRV'OHM, lus par /site-avis.js.
 // Variable Vercel : GOOGLE_PLACES_KEY (projet Google Cloud avec facturation active et « Places API (New) »).
 
-const PLACE_ID = 'ChIJQ_okxWpr5kcQoG_YwdgJ3g';
+const PLACE_ID = 'ChIJQ_okxWpr5kcREKBv2MHYCd4';
 
 // Google n'ouvre plus l'ancienne « Places API » aux nouveaux projets : on lit d'abord la nouvelle.
 async function readNew(key) {
   const response = await fetch(`https://places.googleapis.com/v1/places/${PLACE_ID}?languageCode=fr`, {
-    headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews' },
+    // La clé est limitée au site irvohm.fr : ce serveur s'annonce donc avec cette adresse.
+    headers: { Referer: 'https://irvohm.fr/', 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews' },
     signal: AbortSignal.timeout(4000),
   });
   const data = await response.json();
