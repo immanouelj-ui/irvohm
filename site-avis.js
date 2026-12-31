@@ -62,7 +62,7 @@
   button.addEventListener('click', function () {
     var frame = make('iframe');
     frame.title = 'Fiche Google d’IRV’OHM sur la carte';
-    frame.src = 'https://www.google.com/maps?cid=15999557478281879568&hl=fr&output=embed';
+    frame.src = 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s15999557478281879568!3m1!1sfr!5m1!1sfr';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allowFullscreen = true;
     frame.tabIndex = 0;
